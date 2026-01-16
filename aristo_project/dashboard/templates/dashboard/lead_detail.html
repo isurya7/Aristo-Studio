@@ -1,0 +1,523 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Lead Details | Aristo Studio{% endblock %}
+
+{% block page_title %}Lead Details{% endblock %}
+
+{% block extra_css %}
+<style>
+    .lead-header {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--secondary);
+    }
+    
+    .lead-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    .lead-info h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .lead-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        flex-wrap: wrap;
+    }
+    
+    .lead-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .content-columns {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+    
+    @media (max-width: 1024px) {
+        .content-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .lead-details {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .detail-section {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .detail-section:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .section-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .section-title i {
+        color: var(--secondary);
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .info-item label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.3rem;
+    }
+    
+    .info-item p {
+        font-size: 1rem;
+        color: var(--primary);
+        word-break: break-word;
+    }
+    
+    .message-box {
+        background: #f8f9fa;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        font-family: inherit;
+    }
+    
+    /* STATUS UPDATE FORM */
+    .status-form {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: var(--transition);
+    }
+    
+    .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+        background: var(--secondary);
+        color: var(--dark);
+    }
+    
+    .btn-primary:hover {
+        background: #c9a42f;
+        transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+        background: var(--light-gray);
+        color: var(--primary);
+    }
+    
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #c0392b;
+    }
+    
+    .activity-timeline {
+        margin-top: 2rem;
+    }
+    
+    .timeline-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .timeline-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: var(--secondary);
+    }
+    
+    .timeline-content {
+        flex: 1;
+    }
+    
+    .timeline-title {
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+    }
+    
+    .timeline-time {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .status-new {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+    
+    .status-contacted {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+    
+    .status-converted {
+        background: #e8f5e9;
+        color: #388e3c;
+    }
+    
+    .status-lost {
+        background: #ffebee;
+        color: #d32f2f;
+    }
+    
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 2rem;
+    }
+    
+    .notes-box {
+        background: #fff8e1;
+        border-left: 4px solid #ffc107;
+        padding: 1rem;
+        border-radius: var(--radius);
+        margin-top: 1rem;
+    }
+    
+    .notes-box h4 {
+        color: #f57c00;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .notes-box p {
+        color: #5d4037;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- LEAD HEADER -->
+    <div class="lead-header">
+        <div class="lead-header-content">
+            <div class="lead-info">
+                <h1>{{ lead.name }}</h1>
+                <div class="lead-meta">
+                    <span><i class="far fa-envelope"></i> {{ lead.email }}</span>
+                    {% if lead.phone %}<span><i class="fas fa-phone"></i> {{ lead.phone }}</span>{% endif %}
+                    <span><i class="far fa-clock"></i> {{ lead.created_at|date:"F d, Y" }}</span>
+                    <span class="status-badge status-{{ lead.status }}">
+                        {{ lead.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="lead-actions">
+                <a href="mailto:{{ lead.email }}" class="btn btn-primary">
+                    <i class="fas fa-reply"></i> Reply
+                </a>
+                {% if lead.phone %}
+                <a href="tel:{{ lead.phone }}" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i> Call
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="content-columns">
+        <!-- LEAD DETAILS -->
+        <div class="lead-details">
+            <!-- CONTACT INFORMATION -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user-circle"></i> Contact Information
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p>{{ lead.name }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p><a href="mailto:{{ lead.email }}">{{ lead.email }}</a></p>
+                    </div>
+                    {% if lead.phone %}
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p><a href="tel:{{ lead.phone }}">{{ lead.phone }}</a></p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- PROJECT DETAILS -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-project-diagram"></i> Project Details
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Project Type</label>
+                        <p>{{ lead.project_type }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Budget Range</label>
+                        <p>{{ lead.budget }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Status</label>
+                        <p>
+                            <span class="status-badge status-{{ lead.status }}">
+                                {{ lead.get_status_display }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-comment-dots"></i> Message
+                </h2>
+                <div class="message-box">
+                    {{ lead.message|linebreaks }}
+                </div>
+            </div>
+
+            {% if notes %}
+            <!-- SAVED NOTES -->
+            <div class="notes-box">
+                <h4><i class="fas fa-sticky-note"></i> Internal Notes</h4>
+                <p>{{ notes }}</p>
+            </div>
+            {% endif %}
+
+            <!-- ACTIVITY TIMELINE -->
+            <div class="activity-timeline">
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i> Activity Timeline
+                </h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Lead Created</div>
+                        <div class="timeline-time">{{ lead.created_at|date:"F d, Y - h:i A" }}</div>
+                    </div>
+                </div>
+                
+                {% if lead.status != 'new' %}
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Status Updated to {{ lead.get_status_display }}</div>
+                        <div class="timeline-time">Recently</div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- STATUS UPDATE -->
+        <div class="status-form">
+            <h2 class="section-title">
+                <i class="fas fa-edit"></i> Update Status
+            </h2>
+            
+            <form method="POST" action="">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="status">Change Status</label>
+                    <select id="status" name="status" class="form-control">
+                        <option value="new" {% if lead.status == 'new' %}selected{% endif %}>New</option>
+                        <option value="contacted" {% if lead.status == 'contacted' %}selected{% endif %}>Contacted</option>
+                        <option value="converted" {% if lead.status == 'converted' %}selected{% endif %}>Converted</option>
+                        <option value="lost" {% if lead.status == 'lost' %}selected{% endif %}>Lost</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Internal Notes (Optional)</label>
+                    <textarea id="notes" name="notes" placeholder="Add any internal notes about this lead...">{{ notes }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" name="update_status" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i> Update Lead Status
+                    </button>
+                </div>
+            </form>
+            
+            <div class="action-buttons">
+                <a href="mailto:{{ lead.email }}?subject=Re: Your inquiry to Aristo Studio&body=Dear {{ lead.name }},%0D%0A%0D%0AThank you for reaching out to Aristo Studio!%0D%0A%0D%0AWe have received your inquiry about {{ lead.project_type }} and would love to discuss your project further.%0D%0A%0D%0ABest regards,%0D%0AAristo Studio Team" 
+                   class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Send Response Template
+                </a>
+                <a href="{% url 'leads_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to All Leads
+                </a>
+                
+                <form method="POST" action="" style="margin-top: 1rem;">
+                    {% csrf_token %}
+                    <button type="submit" name="delete" class="btn btn-danger" style="width: 100%;" onclick="return confirm('Are you sure you want to delete this lead? This action cannot be undone.')">
+                        <i class="fas fa-trash"></i> Delete Lead
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update status badge when form changes
+            const statusSelect = document.getElementById('status');
+            const statusBadge = document.querySelector('.lead-meta .status-badge');
+            
+            if (statusSelect && statusBadge) {
+                statusSelect.addEventListener('change', function() {
+                    const status = this.value;
+                    const statusText = this.options[this.selectedIndex].text;
+                    
+                    // Update badge classes
+                    statusBadge.className = 'status-badge status-' + status;
+                    statusBadge.textContent = statusText;
+                });
+            }
+            
+            // Auto-expand textarea
+            const textarea = document.getElementById('notes');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+                
+                // Set initial height
+                setTimeout(() => {
+                    textarea.style.height = 'auto';
+                    textarea.style.height = (textarea.scrollHeight) + 'px';
+                }, 100);
+            }
+            
+            // Status change animation
+            const statusForm = document.querySelector('form');
+            if (statusForm) {
+                statusForm.addEventListener('submit', function(e) {
+                    const submitBtn = this.querySelector('button[name="update_status"]');
+                    if (submitBtn) {
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+                        submitBtn.disabled = true;
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

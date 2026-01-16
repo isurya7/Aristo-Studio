@@ -1,0 +1,638 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}{{ post.title }} | Aristo Studio Blog{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* BLOG DETAIL STYLES */
+    .blog-detail-header {
+        padding: 4rem 0 2rem;
+        background: var(--light);
+    }
+    
+    .post-header-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .post-categories {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+    
+    .post-category {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--secondary);
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .post-title {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+    }
+    
+    .post-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+        align-items: center;
+    }
+    
+    .post-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .author-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+    
+    .author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    /* CONTENT */
+    .blog-content {
+        padding: 4rem 0;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .featured-image {
+        width: 100%;
+        height: 400px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 3rem;
+    }
+    
+    .featured-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .post-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #444;
+    }
+    
+    .post-content h2 {
+        margin: 2.5rem 0 1rem;
+        color: var(--primary);
+    }
+    
+    .post-content h3 {
+        margin: 2rem 0 0.8rem;
+        color: var(--primary);
+    }
+    
+    .post-content p {
+        margin-bottom: 1.5rem;
+    }
+    
+    .post-content ul, .post-content ol {
+        margin: 1.5rem 0;
+        padding-left: 1.5rem;
+    }
+    
+    .post-content li {
+        margin-bottom: 0.8rem;
+    }
+    
+    .post-content blockquote {
+        border-left: 4px solid var(--secondary);
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.2rem;
+    }
+    
+    .image-caption {
+        text-align: center;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        font-style: italic;
+    }
+    
+    /* SHARING */
+    .sharing-section {
+        padding: 2rem 0;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        margin: 3rem 0;
+    }
+    
+    .share-buttons {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .share-label {
+        font-weight: 600;
+        color: var(--gray);
+    }
+    
+    .share-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .share-button:hover {
+        transform: translateY(-2px);
+    }
+    
+    .facebook { background: #3b5998; }
+    .twitter { background: #1da1f2; }
+    .pinterest { background: #bd081c; }
+    .linkedin { background: #0077b5; }
+    
+    /* COMMENTS */
+    .comments-section {
+        margin: 4rem 0;
+    }
+    
+    .comments-header {
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .comment-form {
+        background: white;
+        padding: 2rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 3rem;
+    }
+    
+    .comment-form h3 {
+        margin-bottom: 1.5rem;
+    }
+    
+    .comment-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .comment-form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+    
+    .comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .comment {
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .comment-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .comment-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray);
+    }
+    
+    .comment-date {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+    
+    /* RELATED POSTS */
+    .related-posts {
+        padding: 4rem 0;
+        background: #f9f9f9;
+    }
+    
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .related-post {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .related-post:hover {
+        transform: translateY(-5px);
+    }
+    
+    .related-image {
+        height: 200px;
+        overflow: hidden;
+    }
+    
+    .related-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .related-post:hover .related-image img {
+        transform: scale(1.05);
+    }
+    
+    .related-content {
+        padding: 1.5rem;
+    }
+    
+    .related-content h4 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .related-content a {
+        color: var(--primary);
+        text-decoration: none;
+    }
+    
+    .related-content a:hover {
+        color: var(--secondary);
+    }
+    
+    /* NAVIGATION */
+    .post-navigation {
+        padding: 3rem 0;
+        border-top: 1px solid #eee;
+    }
+    
+    .nav-links {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--primary);
+        text-decoration: none;
+        padding: 1rem;
+        border-radius: var(--radius);
+        transition: var(--transition);
+        max-width: 45%;
+    }
+    
+    .nav-link:hover {
+        background: #f9f9f9;
+    }
+    
+    .nav-link.prev {
+        text-align: left;
+    }
+    
+    .nav-link.next {
+        text-align: right;
+        flex-direction: row-reverse;
+    }
+    
+    @media (max-width: 768px) {
+        .post-title {
+            font-size: 2rem;
+        }
+        
+        .comment-form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .nav-links {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-link {
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        .share-buttons {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- HEADER -->
+    <section class="blog-detail-header">
+        <div class="container">
+            <div class="post-header-content">
+                <div class="post-categories">
+                    <span class="post-category">Design Trends</span>
+                    <span class="post-category">2024</span>
+                </div>
+                
+                <h1 class="post-title">{{ post.title }}</h1>
+                
+                <div class="post-meta">
+                    <div class="post-meta-item">
+                        <i class="far fa-calendar"></i>
+                        <span>{{ post.created_at|date:"F j, Y" }}</span>
+                    </div>
+                    <div class="post-meta-item">
+                        <i class="far fa-clock"></i>
+                        <span>5 min read</span>
+                    </div>
+                    <div class="post-meta-item">
+                        <i class="far fa-eye"></i>
+                        <span>{{ post.views }} views</span>
+                    </div>
+                </div>
+                
+                <div class="author-info">
+                    <div class="author-avatar">
+                        <div style="width: 100%; height: 100%; background: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user" style="color: var(--gray);"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.3rem;">{{ post.author|default:"Aristo Studio" }}</h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Interior Designer & Writer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED IMAGE -->
+    <section class="featured-image">
+        <div class="container">
+            {% if post.featured_image %}
+                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+            {% else %}
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-image" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>{{ post.title }}</h3>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="blog-content">
+        <div class="container">
+            <article class="post-content">
+                {{ post.content|linebreaks }}
+                
+                <blockquote>
+                    "Great design is not just about how something looks, but how it makes you feel. It's the intersection of aesthetics and emotion."
+                </blockquote>
+                
+                <h2>Key Takeaways</h2>
+                <ul>
+                    <li>Embrace natural materials and textures for warmth and authenticity</li>
+                    <li>Incorporate bold colors as accents rather than dominant themes</li>
+                    <li>Prioritize functionality without compromising on style</li>
+                    <li>Invest in quality pieces that will stand the test of time</li>
+                    <li>Consider the environmental impact of your design choices</li>
+                </ul>
+                
+                <p>As we move through 2024, the focus is shifting towards creating spaces that are not only beautiful but also meaningful and sustainable. By incorporating these trends thoughtfully, you can create a home that feels both current and timeless.</p>
+            </article>
+            
+            <!-- SHARING -->
+            <div class="sharing-section">
+                <div class="share-buttons">
+                    <span class="share-label">Share this article:</span>
+                    <a href="#" class="share-button facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="share-button twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="share-button pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+                    <a href="#" class="share-button linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- COMMENTS -->
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h3>Comments (3)</h3>
+                    <button class="btn" style="padding: 0.5rem 1.5rem;" onclick="document.getElementById('comment-form').scrollIntoView()">
+                        <i class="fas fa-comment"></i> Add Comment
+                    </button>
+                </div>
+                
+                <!-- Comment Form -->
+                <div class="comment-form" id="comment-form">
+                    <h3>Leave a Comment</h3>
+                    <form>
+                        <div class="comment-form-grid">
+                            <div class="form-group">
+                                <label for="comment-name" class="form-label">Name *</label>
+                                <input type="text" id="comment-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-email" class="form-label">Email *</label>
+                                <input type="email" id="comment-email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="comment-message" class="form-label">Comment *</label>
+                            <textarea id="comment-message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">
+                            <i class="fas fa-paper-plane"></i> Post Comment
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Comments List -->
+                <div class="comments-list">
+                    <!-- Comment 1 -->
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom: 0.3rem;">Sarah Johnson</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Homeowner</p>
+                                </div>
+                            </div>
+                            <div class="comment-date">
+                                2 days ago
+                            </div>
+                        </div>
+                        <div class="comment-body">
+                            <p>Great article! I've been considering adding more natural elements to my living room, and this has given me some excellent ideas. The point about sustainable materials is especially important to me.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Comment 2 -->
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom: 0.3rem;">Michael Chen</h4>
+                                    <p style="color: var(--gray); font-size: 0.9rem;">Architect</p>
+                                </div>
+                            </div>
+                            <div class="comment-date">
+                                1 week ago
+                            </div>
+                        </div>
+                        <div class="comment-body">
+                            <p>As an architect, I appreciate the focus on timeless design. Too many clients chase trends that look dated in a few years. Quality materials and thoughtful design always win in the long run.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELATED POSTS -->
+    <section class="related-posts">
+        <div class="container">
+            <h2 style="text-align: center;">You Might Also Like</h2>
+            <div class="related-grid">
+                <!-- Related Post 1 -->
+                <div class="related-post">
+                    <div class="related-image">
+                        <div style="height: 100%; background: #f0f0f0;"></div>
+                    </div>
+                    <div class="related-content">
+                        <h4><a href="#">Small Space Solutions for Urban Living</a></h4>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Maximize your space with smart design strategies for apartments and small homes.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Related Post 2 -->
+                <div class="related-post">
+                    <div class="related-image">
+                        <div style="height: 100%; background: #f0f0f0;"></div>
+                    </div>
+                    <div class="related-content">
+                        <h4><a href="#">The Art of Color Psychology in Design</a></h4>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">
+                            How different colors affect mood and perception in interior spaces.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Related Post 3 -->
+                <div class="related-post">
+                    <div class="related-image">
+                        <div style="height: 100%; background: #f0f0f0;"></div>
+                    </div>
+                    <div class="related-content">
+                        <h4><a href="#">Sustainable Materials Guide 2024</a></h4>
+                        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.5rem;">
+                            Eco-friendly materials that don't compromise on style or durability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section class="post-navigation">
+        <div class="container">
+            <div class="nav-links">
+                <a href="#" class="nav-link prev">
+                    <i class="fas fa-arrow-left"></i>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--gray);">Previous Article</div>
+                        <div>Kitchen Design Essentials for 2024</div>
+                    </div>
+                </a>
+                
+                <a href="{% url 'blog' %}" class="btn" style="padding: 0.8rem 1.5rem;">
+                    <i class="fas fa-list"></i> All Articles
+                </a>
+                
+                <a href="#" class="nav-link next">
+                    <i class="fas fa-arrow-right"></i>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--gray);">Next Article</div>
+                        <div>Lighting Strategies for Different Rooms</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,654 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard Overview | Aristo Studio{% endblock %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* DASHBOARD OVERVIEW STYLES */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid var(--secondary);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-card.warning {
+        border-top-color: #e74c3c;
+    }
+    
+    .stat-card.success {
+        border-top-color: #2ecc71;
+    }
+    
+    .stat-card.info {
+        border-top-color: #3498db;
+    }
+    
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .stat-card .stat-icon {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--secondary);
+    }
+    
+    .stat-card.warning .stat-icon {
+        background: rgba(231, 76, 60, 0.1);
+        color: #e74c3c;
+    }
+    
+    .stat-card.success .stat-icon {
+        background: rgba(46, 204, 113, 0.1);
+        color: #2ecc71;
+    }
+    
+    .stat-card.info .stat-icon {
+        background: rgba(52, 152, 219, 0.1);
+        color: #3498db;
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+    
+    .stat-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .stat-trend {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .trend-up {
+        color: #2ecc71;
+    }
+    
+    .trend-down {
+        color: #e74c3c;
+    }
+    
+    /* RECENT ACTIVITY */
+    .activity-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-header h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+    
+    .view-all {
+        color: var(--secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .view-all:hover {
+        text-decoration: underline;
+    }
+    
+    .activity-list {
+        list-style: none;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+        transition: var(--transition);
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-item:hover {
+        background: var(--light-gray);
+        border-radius: var(--radius);
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .activity-icon.lead {
+        background: rgba(52, 152, 219, 0.1);
+        color: #3498db;
+    }
+    
+    .activity-icon.application {
+        background: rgba(155, 89, 182, 0.1);
+        color: #9b59b6;
+    }
+    
+    .activity-icon.project {
+        background: rgba(46, 204, 113, 0.1);
+        color: #2ecc71;
+    }
+    
+    .activity-content {
+        flex: 1;
+    }
+    
+    .activity-title {
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+    }
+    
+    .activity-details {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .activity-time {
+        color: var(--gray);
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* QUICK ACTIONS */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .action-button {
+        background: white;
+        border: 2px solid var(--light-gray);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-align: center;
+        text-decoration: none;
+        color: var(--primary);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .action-button:hover {
+        border-color: var(--secondary);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+    }
+    
+    .action-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--secondary);
+    }
+    
+    .action-button h4 {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    
+    .action-button p {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+    
+    /* CHARTS SECTION */
+    .charts-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .chart-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .chart-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .chart-placeholder {
+        height: 200px;
+        background: var(--light-gray);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gray);
+    }
+    
+    /* PERFORMANCE METRICS */
+    .performance-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+    
+    .metric-box {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        text-align: center;
+    }
+    
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .metric-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+    
+    /* EMPTY STATE */
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+        color: #ddd;
+        margin-bottom: 1rem;
+    }
+    
+    .empty-state h3 {
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+    
+    .empty-state p {
+        color: var(--gray);
+        max-width: 400px;
+        margin: 0 auto 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .charts-section {
+            grid-template-columns: 1fr;
+        }
+        
+        .activity-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .activity-icon {
+            margin-bottom: 0.5rem;
+        }
+        
+        .performance-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .performance-metrics {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- STATS OVERVIEW -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="totalLeads">{{ total_leads }}</div>
+                    <div class="stat-label">Total Leads</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>{{ new_leads }} new this week</span>
+            </div>
+        </div>
+        
+        <div class="stat-card warning">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="newLeads">{{ new_leads }}</div>
+                    <div class="stat-label">New Leads</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-clock"></i>
+                <span>Needs attention</span>
+            </div>
+        </div>
+        
+        <div class="stat-card success">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="totalApps">{{ total_applications }}</div>
+                    <div class="stat-label">Applications</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>{{ total_applications }} total</span>
+            </div>
+        </div>
+        
+        <div class="stat-card info">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="totalProjects">{{ total_projects }}</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-check-circle"></i>
+                <span>Published on site</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <a href="{% url 'leads_list' %}" class="action-button">
+            <div class="action-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div>
+                <h4>Manage Leads</h4>
+                <p>View and respond to inquiries</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'applications_list' %}" class="action-button">
+            <div class="action-icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <div>
+                <h4>Review Applications</h4>
+                <p>Check career applications</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'projects_manage' %}" class="action-button">
+            <div class="action-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div>
+                <h4>Add Project</h4>
+                <p>Create new portfolio item</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'blog_manage' %}" class="action-button">
+            <div class="action-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div>
+                <h4>Write Blog Post</h4>
+                <p>Create new blog content</p>
+            </div>
+        </a>
+    </div>
+    
+    <!-- RECENT ACTIVITY -->
+    <div class="activity-section">
+        <div class="section-header">
+            <h3>Recent Activity</h3>
+            <a href="{% url 'leads_list' %}" class="view-all">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <ul class="activity-list">
+            {% for lead in recent_leads %}
+            <li class="activity-item">
+                <div class="activity-icon lead">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">New Lead: {{ lead.name }}</div>
+                    <div class="activity-details">{{ lead.project_type }} • {{ lead.budget }}</div>
+                    <div class="activity-time">
+                        <i class="far fa-clock"></i>
+                        {{ lead.created_at|timesince }} ago
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+            
+            {% for application in recent_applications %}
+            <li class="activity-item">
+                <div class="activity-icon application">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">New Application: {{ application.name }}</div>
+                    <div class="activity-details">{{ application.get_job_type_display }}</div>
+                    <div class="activity-time">
+                        <i class="far fa-clock"></i>
+                        {{ application.applied_at|timesince }} ago
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+            
+            {% if not recent_leads and not recent_applications %}
+            <li class="activity-item">
+                <div class="activity-content">
+                    <div class="activity-title">No recent activity</div>
+                    <div class="activity-details">New leads and applications will appear here</div>
+                </div>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+    
+    <!-- CHARTS SECTION -->
+    <div class="charts-section">
+        <div class="chart-card">
+            <h3>Lead Sources</h3>
+            <div class="chart-placeholder">
+                <div style="text-align: center;">
+                    <i class="fas fa-chart-pie" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <p>Lead distribution chart</p>
+                    <small>Would show sources based on conversion data</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-card">
+            <h3>Monthly Activity</h3>
+            <div class="chart-placeholder">
+                <div style="text-align: center;">
+                    <i class="fas fa-chart-line" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <p>Activity trend chart</p>
+                    <small>Would show leads and applications over time</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PERFORMANCE METRICS -->
+    <div class="activity-section">
+        <div class="section-header">
+            <h3>Performance Metrics</h3>
+        </div>
+        
+        <div class="performance-metrics">
+            <div class="metric-box">
+                <div class="metric-value">4.2h</div>
+                <div class="metric-label">Average Response Time</div>
+            </div>
+            
+            <div class="metric-box">
+                <div class="metric-value">32%</div>
+                <div class="metric-label">Lead Conversion Rate</div>
+            </div>
+            
+            <div class="metric-box">
+                <div class="metric-value">98%</div>
+                <div class="metric-label">Client Satisfaction</div>
+            </div>
+            
+            <div class="metric-box">
+                <div class="metric-value">24h</div>
+                <div class="metric-label">Avg. Project Duration</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Animate stat counters
+        document.addEventListener('DOMContentLoaded', () => {
+            const statElements = [
+                { id: 'totalLeads', value: {{ total_leads }} },
+                { id: 'newLeads', value: {{ new_leads }} },
+                { id: 'totalApps', value: {{ total_applications }} },
+                { id: 'totalProjects', value: {{ total_projects }} }
+            ];
+            
+            statElements.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                if (element) {
+                    const targetValue = stat.value;
+                    let currentValue = 0;
+                    const increment = targetValue / 50;
+                    const duration = 1000; // 1 second
+                    const stepTime = duration / 50;
+                    
+                    const timer = setInterval(() => {
+                        currentValue += increment;
+                        if (currentValue >= targetValue) {
+                            currentValue = targetValue;
+                            clearInterval(timer);
+                        }
+                        element.textContent = Math.round(currentValue);
+                    }, stepTime);
+                }
+            });
+            
+            // Auto-refresh dashboard data every 60 seconds
+            setInterval(() => {
+                fetch('/dashboard/notifications/')
+                    .then(response => response.json())
+                    .then(data => {
+                        // Update notification counts
+                        const notificationCount = document.getElementById('notificationCount');
+                        const sidebarLeadCount = document.getElementById('sidebarLeadCount');
+                        const sidebarAppCount = document.getElementById('sidebarAppCount');
+                        
+                        if (notificationCount) {
+                            notificationCount.textContent = data.total_notifications || 0;
+                        }
+                        
+                        if (sidebarLeadCount) {
+                            sidebarLeadCount.textContent = data.new_leads_count || 0;
+                        }
+                        
+                        if (sidebarAppCount) {
+                            sidebarAppCount.textContent = data.new_applications_count || 0;
+                        }
+                    })
+                    .catch(error => console.error('Error refreshing data:', error));
+            }, 60000);
+        });
+    </script>
+{% endblock %}

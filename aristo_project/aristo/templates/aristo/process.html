@@ -1,0 +1,1182 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Our Design Process | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary: #1a1a1a;
+        --secondary: #d4af37;
+        --accent: #8b7355;
+        --light: #f8f8f8;
+        --dark: #111111;
+        --gray: #666666;
+        --radius: 12px;
+        --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* HERO SECTION */
+    .process-hero {
+        position: relative;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, 
+            rgba(26, 26, 26, 0.95) 0%, 
+            rgba(17, 17, 17, 0.9) 100%),
+            url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        overflow: hidden;
+        margin-top: -80px;
+        padding-top: 100px;
+    }
+
+    .process-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 50%, 
+            rgba(212, 175, 55, 0.1) 0%, 
+            transparent 50%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    /* TIMELINE OVERVIEW */
+    .timeline-overview {
+        padding: 6rem 0;
+        background: var(--light);
+    }
+
+    .timeline-visual {
+        max-width: 1000px;
+        margin: 4rem auto;
+        position: relative;
+    }
+
+    .timeline-track {
+        height: 4px;
+        background: linear-gradient(90deg, 
+            var(--secondary) 0%, 
+            #e0c05a 25%, 
+            #b8941f 50%, 
+            #8b7355 75%, 
+            var(--accent) 100%);
+        position: relative;
+        border-radius: 2px;
+    }
+
+    .timeline-points {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-top: 60px;
+    }
+
+    .timeline-point {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 180px;
+        position: relative;
+    }
+
+    .point-circle {
+        width: 60px;
+        height: 60px;
+        background: white;
+        border: 4px solid var(--secondary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        position: relative;
+        z-index: 2;
+    }
+
+    .timeline-point.active .point-circle {
+        background: var(--secondary);
+        color: white;
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .point-label {
+        text-align: center;
+    }
+
+    .point-label h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+
+    .point-label p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    /* PROCESS STEPS */
+    .process-steps-section {
+        padding: 6rem 0;
+        background: white;
+    }
+
+    .step-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .process-step {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 4rem;
+        align-items: center;
+        margin-bottom: 6rem;
+        padding: 3rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+        opacity: 0.6;
+        transform: translateY(30px);
+    }
+
+    .process-step.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .process-step:hover {
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .step-number {
+        font-size: 8rem;
+        font-weight: 700;
+        color: rgba(212, 175, 55, 0.1);
+        line-height: 1;
+        margin-bottom: 1rem;
+    }
+
+    .step-content h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .step-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .step-duration {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--light);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .step-duration i {
+        font-size: 1rem;
+    }
+
+    .step-details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .detail-card {
+        background: var(--light);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border-left: 4px solid var(--secondary);
+    }
+
+    .detail-card h4 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .detail-card h4 i {
+        color: var(--secondary);
+    }
+
+    .detail-card ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .detail-card li {
+        padding: 0.5rem 0;
+        color: var(--gray);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .detail-card li i {
+        color: var(--secondary);
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+    }
+
+    /* BENEFITS SECTION */
+    .process-benefits {
+        padding: 6rem 0;
+        background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+    }
+
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .benefit-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+        border-top: 4px solid transparent;
+    }
+
+    .benefit-card:hover {
+        transform: translateY(-10px);
+        border-top-color: var(--secondary);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .benefit-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--secondary) 0%, #b8941f 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 1.8rem;
+    }
+
+    .benefit-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    .benefit-card p {
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    /* STATS SECTION */
+    .process-stats {
+        padding: 5rem 0;
+        background: var(--dark);
+        color: white;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .stat-item {
+        padding: 2rem;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    /* FAQ SECTION */
+    .process-faq {
+        padding: 6rem 0;
+        background: white;
+    }
+
+    .faq-container {
+        max-width: 800px;
+        margin: 3rem auto 0;
+    }
+
+    .faq-item {
+        margin-bottom: 1rem;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+    }
+
+    .faq-item:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-question {
+        padding: 1.5rem 2rem;
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 1.1rem;
+        color: var(--primary);
+        transition: var(--transition);
+    }
+
+    .faq-question:hover {
+        background: var(--light);
+    }
+
+    .faq-answer {
+        padding: 0 2rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        color: var(--gray);
+        line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 0 2rem 2rem;
+        max-height: 500px;
+    }
+
+    .faq-toggle {
+        color: var(--secondary);
+        transition: transform 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .faq-item.active .faq-toggle {
+        transform: rotate(180deg);
+    }
+
+    /* CTA SECTION */
+    .process-cta {
+        padding: 6rem 0;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .process-cta h2 {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .process-cta p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background: var(--secondary);
+        color: var(--dark);
+    }
+
+    .btn-primary:hover {
+        background: #c9a42f;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: white;
+        transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+        
+        .process-step {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        
+        .step-details-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .timeline-points {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .timeline-point {
+            width: 150px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .process-hero {
+            min-height: 60vh;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+        
+        .benefits-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn {
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+        }
+        
+        .step-number {
+            font-size: 6rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-content h1 {
+            font-size: 2rem;
+        }
+        
+        .process-step {
+            padding: 1.5rem;
+        }
+        
+        .step-content h2 {
+            font-size: 1.8rem;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .timeline-point {
+            width: 100%;
+            max-width: 200px;
+        }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Timeline points interaction
+        const timelinePoints = document.querySelectorAll('.timeline-point');
+        const processSteps = document.querySelectorAll('.process-step');
+        
+        // Set first step as active by default
+        if (timelinePoints.length > 0) {
+            timelinePoints[0].classList.add('active');
+        }
+        if (processSteps.length > 0) {
+            processSteps[0].classList.add('active');
+        }
+        
+        timelinePoints.forEach((point, index) => {
+            point.addEventListener('click', function() {
+                // Remove active class from all points and steps
+                timelinePoints.forEach(p => p.classList.remove('active'));
+                processSteps.forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked point and corresponding step
+                this.classList.add('active');
+                if (processSteps[index]) {
+                    processSteps[index].classList.add('active');
+                    
+                    // Scroll to the active step
+                    processSteps[index].scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            });
+            
+            point.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(-5px)';
+                }
+            });
+            
+            point.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Intersection Observer for step animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe process steps
+        document.querySelectorAll('.process-step').forEach(step => {
+            observer.observe(step);
+        });
+        
+        // Parallax effect for hero section
+        const hero = document.querySelector('.process-hero');
+        if (hero) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                hero.style.backgroundPosition = `center ${rate}px`;
+            });
+        }
+        
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const statsSection = document.querySelector('.process-stats');
+        
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    statNumbers.forEach(stat => {
+                        const finalValue = parseInt(stat.textContent);
+                        let currentValue = 0;
+                        const increment = finalValue / 50;
+                        const duration = 1500;
+                        const stepTime = duration / 50;
+                        
+                        const timer = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= finalValue) {
+                                currentValue = finalValue;
+                                clearInterval(timer);
+                            }
+                            stat.textContent = Math.round(currentValue);
+                        }, stepTime);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+    <!-- HERO SECTION -->
+    <section class="process-hero">
+        <div class="container">
+            <div class="hero-content animate-in">
+                <h1>Our Design Journey</h1>
+                <p>Experience the meticulous 5-step process that transforms your vision into a beautifully designed space. From initial inspiration to final reveal, we guide you every step of the way with transparency, creativity, and unparalleled attention to detail.</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    <i class="fas fa-calendar-alt"></i> Start Your Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE OVERVIEW -->
+    <section class="timeline-overview">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h2>Our 5-Step Design Process</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">
+                    Follow our proven roadmap from concept to completion
+                </p>
+            </div>
+            
+            <div class="timeline-visual">
+                <div class="timeline-track"></div>
+                <div class="timeline-points">
+                    <div class="timeline-point active">
+                        <div class="point-circle">1</div>
+                        <div class="point-label">
+                            <h3>Discovery</h3>
+                            <p>Understanding your vision and needs</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point">
+                        <div class="point-circle">2</div>
+                        <div class="point-label">
+                            <h3>Concept</h3>
+                            <p>Creating initial design direction</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point">
+                        <div class="point-circle">3</div>
+                        <div class="point-label">
+                            <h3>Design</h3>
+                            <p>Developing complete design plan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point">
+                        <div class="point-circle">4</div>
+                        <div class="point-label">
+                            <h3>Implementation</h3>
+                            <p>Executing the design plan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point">
+                        <div class="point-circle">5</div>
+                        <div class="point-label">
+                            <h3>Reveal</h3>
+                            <p>Final styling and handover</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS STEPS -->
+    <section class="process-steps-section">
+        <div class="container step-container">
+            <!-- Step 1 -->
+            <div class="process-step active">
+                <div>
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h2>Discovery & Consultation</h2>
+                    <span class="step-duration">
+                        <i class="far fa-clock"></i> 1-2 Weeks
+                    </span>
+                    
+                    <p>We begin by immersing ourselves in your world. Through detailed conversations and space analysis, we uncover your unique style, functional needs, and project aspirations. This foundation ensures every design decision aligns perfectly with your vision.</p>
+                    
+                    <div class="step-details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-clipboard-check"></i> Key Activities</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> In-depth client consultation</li>
+                                <li><i class="fas fa-check"></i> Site measurements & analysis</li>
+                                <li><i class="fas fa-check"></i> Lifestyle assessment</li>
+                                <li><i class="fas fa-check"></i> Inspiration gathering</li>
+                                <li><i class="fas fa-check"></i> Budget planning</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-box-open"></i> Deliverables</h4>
+                            <ul>
+                                <li><i class="fas fa-file-alt"></i> Project brief & scope</li>
+                                <li><i class="fas fa-ruler-combined"></i> Measured drawings</li>
+                                <li><i class="fas fa-images"></i> Inspiration boards</li>
+                                <li><i class="fas fa-calendar-alt"></i> Project timeline</li>
+                                <li><i class="fas fa-calculator"></i> Initial budget estimate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="process-step">
+                <div>
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h2>Concept Development</h2>
+                    <span class="step-duration">
+                        <i class="far fa-clock"></i> 2-3 Weeks
+                    </span>
+                    
+                    <p>Your vision takes shape as we develop cohesive design concepts. We explore layout options, material palettes, and create mood boards that capture the essence of your future space. This collaborative phase ensures we're aligned before moving forward.</p>
+                    
+                    <div class="step-details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-clipboard-check"></i> Key Activities</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Space planning & layouts</li>
+                                <li><i class="fas fa-check"></i> Color scheme development</li>
+                                <li><i class="fas fa-check"></i> Material selection</li>
+                                <li><i class="fas fa-check"></i> Preliminary furniture sourcing</li>
+                                <li><i class="fas fa-check"></i> Concept presentations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-box-open"></i> Deliverables</h4>
+                            <ul>
+                                <li><i class="fas fa-palette"></i> Comprehensive mood boards</li>
+                                <li><i class="fas fa-vector-square"></i> Floor plan options</li>
+                                <li><i class="fas fa-cube"></i> Preliminary 3D visualizations</li>
+                                <li><i class="fas fa-swatchbook"></i> Material samples</li>
+                                <li><i class="fas fa-list-alt"></i> Refined budget</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="process-step">
+                <div>
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-presentation"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h2>Design Development</h2>
+                    <span class="step-duration">
+                        <i class="far fa-clock"></i> 3-4 Weeks
+                    </span>
+                    
+                    <p>We refine the chosen concept into a detailed, executable design. Every element is specified - from lighting fixtures to hardware finishes. Photorealistic renderings bring your space to life before any physical work begins.</p>
+                    
+                    <div class="step-details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-clipboard-check"></i> Key Activities</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Detailed design drawings</li>
+                                <li><i class="fas fa-check"></i> Furniture & lighting selection</li>
+                                <li><i class="fas fa-check"></i> Custom millwork design</li>
+                                <li><i class="fas fa-check"></i> Technical specifications</li>
+                                <li><i class="fas fa-check"></i> Final design presentation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-box-open"></i> Deliverables</h4>
+                            <ul>
+                                <li><i class="fas fa-file-contract"></i> Complete design package</li>
+                                <li><i class="fas fa-camera"></i> Photorealistic renderings</li>
+                                <li><i class="fas fa-shopping-cart"></i> Product specifications</li>
+                                <li><i class="fas fa-lightbulb"></i> Lighting plans</li>
+                                <li><i class="fas fa-tasks"></i> Implementation schedule</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="process-step">
+                <div>
+                    <div class="step-number">04</div>
+                    <div class="step-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h2>Implementation & Coordination</h2>
+                    <span class="step-duration">
+                        <i class="far fa-clock"></i> 6-12 Weeks
+                    </span>
+                    
+                    <p>We manage the transformation process, coordinating with contractors and suppliers while maintaining quality control. Regular site visits and progress updates keep everything on track and within budget.</p>
+                    
+                    <div class="step-details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-clipboard-check"></i> Key Activities</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Contractor coordination</li>
+                                <li><i class="fas fa-check"></i> Order management</li>
+                                <li><i class="fas fa-check"></i> Quality control</li>
+                                <li><i class="fas fa-check"></i> Site supervision</li>
+                                <li><i class="fas fa-check"></i> Budget management</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-box-open"></i> Deliverables</h4>
+                            <ul>
+                                <li><i class="fas fa-clipboard-list"></i> Progress reports</li>
+                                <li><i class="fas fa-calendar-check"></i> Updated timelines</li>
+                                <li><i class="fas fa-receipt"></i> Expense tracking</li>
+                                <li><i class="fas fa-hard-hat"></i> Site documentation</li>
+                                <li><i class="fas fa-sync-alt"></i> Change order management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5 -->
+            <div class="process-step">
+                <div>
+                    <div class="step-number">05</div>
+                    <div class="step-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <h2>Final Reveal & Styling</h2>
+                    <span class="step-duration">
+                        <i class="far fa-clock"></i> 1-2 Weeks
+                    </span>
+                    
+                    <p>The moment you've been waiting for! We add the finishing touches, style the space with accessories, and conduct a final walkthrough. Your transformed space is ready to be enjoyed and lived in.</p>
+                    
+                    <div class="step-details-grid">
+                        <div class="detail-card">
+                            <h4><i class="fas fa-clipboard-check"></i> Key Activities</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Final installation</li>
+                                <li><i class="fas fa-check"></i> Accessory styling</li>
+                                <li><i class="fas fa-check"></i> Art placement</li>
+                                <li><i class="fas fa-check"></i> Final walkthrough</li>
+                                <li><i class="fas fa-check"></i> Client handover</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h4><i class="fas fa-box-open"></i> Deliverables</h4>
+                            <ul>
+                                <li><i class="fas fa-home"></i> Completed space</li>
+                                <li><i class="fas fa-book"></i> Maintenance guide</li>
+                                <li><i class="fas fa-camera-retro"></i> Professional photos</li>
+                                <li><i class="fas fa-file-invoice"></i> Warranty information</li>
+                                <li><i class="fas fa-envelope"></i> Follow-up plan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="process-benefits">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h2>Why Our Process Delivers Results</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">
+                    Our structured approach ensures exceptional outcomes every time
+                </p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Structured Methodology</h3>
+                    <p>Clear milestones and deliverables at every stage ensure your project stays on track and exceeds expectations.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-comments-dollar"></i>
+                    </div>
+                    <h3>Transparent Budgeting</h3>
+                    <p>Detailed cost tracking and regular updates prevent surprises and keep your investment protected.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaborative Approach</h3>
+                    <p>You're involved in every key decision while benefiting from our expert guidance and creative solutions.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Assurance</h3>
+                    <p>Multiple quality checkpoints and professional oversight ensure impeccable execution of every detail.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="process-stats">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: white;">Proven Results</h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.9;">
+                    Our process has delivered exceptional outcomes for hundreds of satisfied clients
+                </p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction Rate</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">250+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">On-Time Delivery</div>
+                </div>
+                
+                <div class="stat-item">
+                    <div class="stat-number">₹25Cr+</div>
+                    <div class="stat-label">Client Investment Managed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="process-faq">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 1rem;">
+                <h2>Common Questions</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">
+                    Everything you need to know about working with us
+                </p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        How long does a typical project take?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Most full-service residential projects take 12-20 weeks from initial consultation to final reveal. Smaller projects like room makeovers can be completed in 8-12 weeks, while commercial projects typically range from 16-24 weeks depending on scale and complexity.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What's your design fee structure?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer flexible fee structures: fixed project fees, hourly rates for consultations, or percentage-based fees for full-service projects. During our discovery phase, we'll recommend the best approach for your specific needs and provide transparent cost estimates.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you work with existing furniture?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! We specialize in blending existing pieces with new acquisitions. During the discovery phase, we'll assess what you have, what works, and what might benefit from refurbishment. Our goal is to create a cohesive look while respecting your budget and sentimental attachments.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do you handle project management?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We provide comprehensive project management including contractor coordination, order tracking, quality control, and regular progress updates. You'll receive weekly reports and have a dedicated project manager overseeing every aspect of implementation.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What areas do you serve?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We primarily serve Mumbai and the surrounding metropolitan area. For larger projects, we also take on select assignments across major Indian cities. Virtual design services are available nationwide for clients preferring remote collaboration.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="process-cta">
+        <div class="container">
+            <h2>Ready to Begin Your Design Journey?</h2>
+            <p>Let's transform your space with our proven design process. Schedule a complimentary consultation to discuss your project and discover how we can bring your vision to life.</p>
+            
+            <div class="cta-buttons">
+                <a href="{% url 'contact' %}" class="btn btn-primary">
+                    <i class="fas fa-calendar-alt"></i> Book Free Consultation
+                </a>
+                <a href="{% url 'services' %}" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i> View Our Services
+                </a>
+                <a href="tel:+911234567890" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i> Call: +91 12345 67890
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

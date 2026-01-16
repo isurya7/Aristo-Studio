@@ -1,0 +1,377 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Manage Projects | Aristo Studio{% endblock %}
+
+{% block page_title %}Portfolio Projects{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+    }
+    
+    .btn-primary {
+        background: var(--secondary);
+        color: var(--dark);
+    }
+    
+    .btn-primary:hover {
+        background: #c9a42f;
+        transform: translateY(-1px);
+    }
+    
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .project-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .project-image {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+    }
+    
+    .project-content {
+        padding: 1.5rem;
+    }
+    
+    .project-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .project-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: var(--gray);
+    }
+    
+    .project-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .project-description {
+        color: var(--gray);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .tag {
+        padding: 0.3rem 0.8rem;
+        background: var(--light-gray);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--primary);
+    }
+    
+    .project-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #eee;
+    }
+    
+    .featured-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+    
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+    
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 34px;
+    }
+    
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+    
+    input:checked + .toggle-slider {
+        background-color: var(--secondary);
+    }
+    
+    input:checked + .toggle-slider:before {
+        transform: translateX(26px);
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .btn-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: var(--light-gray);
+        color: var(--gray);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .btn-icon:hover {
+        transform: translateY(-2px);
+    }
+    
+    .btn-icon.edit:hover {
+        background: #3498db;
+        color: white;
+    }
+    
+    .btn-icon.delete:hover {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-icon.view:hover {
+        background: var(--secondary);
+        color: var(--dark);
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        grid-column: 1 / -1;
+    }
+    
+    .empty-state i {
+        font-size: 3rem;
+        color: #ddd;
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div>
+            <h2 style="font-size: 1.5rem; font-weight: 600;">Portfolio Projects</h2>
+            <p style="color: var(--gray);">Manage your portfolio projects</p>
+        </div>
+        <a href="/admin/aristo/project/add/" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Project
+        </a>
+    </div>
+
+    <!-- PROJECTS GRID -->
+    {% if projects %}
+    <div class="projects-grid">
+        {% for project in projects %}
+        <div class="project-card">
+            {% if project.featured_image %}
+            <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="project-image">
+            {% else %}
+            <div class="project-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                <i class="fas fa-image" style="font-size: 3rem;"></i>
+            </div>
+            {% endif %}
+            
+            <div class="project-content">
+                <h3 class="project-title">{{ project.title }}</h3>
+                
+                <div class="project-meta">
+                    <span><i class="fas fa-user"></i> {{ project.client }}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> {{ project.location }}</span>
+                    <span><i class="fas fa-calendar"></i> {{ project.year }}</span>
+                </div>
+                
+                <p class="project-description">{{ project.description|truncatechars:120 }}</p>
+                
+                <div class="project-tags">
+                    <span class="tag">{{ project.get_style_display }}</span>
+                    <span class="tag">{{ project.get_room_type_display }}</span>
+                </div>
+                
+                <div class="project-actions">
+                    <div class="featured-toggle">
+                        <span style="font-size: 0.8rem; color: var(--gray);">Featured:</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" {% if project.is_featured %}checked{% endif %} 
+                                   onchange="toggleFeatured({{ project.id }}, this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="/projects/{{ project.slug }}/" target="_blank" class="btn-icon view" title="View on Site">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="/admin/aristo/project/{{ project.id }}/change/" class="btn-icon edit" title="Edit Project">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="/admin/aristo/project/{{ project.id }}/delete/" class="btn-icon delete" title="Delete Project">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-images"></i>
+        <h3>No Projects Yet</h3>
+        <p>Add your first portfolio project to showcase your work.</p>
+        <a href="/admin/aristo/project/add/" class="btn btn-primary" style="margin-top: 1rem;">
+            <i class="fas fa-plus"></i> Create First Project
+        </a>
+    </div>
+    {% endif %}
+
+    <script>
+        function toggleFeatured(projectId, isFeatured) {
+            fetch(`/dashboard/projects/${projectId}/toggle-featured/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    is_featured: isFeatured
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Project updated successfully', 'success');
+                } else {
+                    showNotification('Error updating project', 'error');
+                    // Revert the toggle
+                    event.target.checked = !isFeatured;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Error updating project', 'error');
+                event.target.checked = !isFeatured;
+            });
+        }
+        
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: ${type === 'success' ? '#27ae60' : '#e74c3c'};
+                color: white;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Add keyframes for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+{% endblock %}

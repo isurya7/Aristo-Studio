@@ -1,0 +1,602 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Design Blog | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* BLOG PAGE STYLES */
+    .blog-header {
+        background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+    }
+    
+    .blog-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .blog-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+    
+    /* BLOG LAYOUT */
+    .blog-layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 3rem;
+        padding: 4rem 0;
+    }
+    
+    /* BLOG POSTS */
+    .blog-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .blog-post-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .blog-post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .post-image {
+        height: 250px;
+        overflow: hidden;
+    }
+    
+    .post-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .blog-post-card:hover .post-image img {
+        transform: scale(1.05);
+    }
+    
+    .post-content {
+        padding: 2rem;
+    }
+    
+    .post-meta {
+        display: flex;
+        gap: 1rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        align-items: center;
+    }
+    
+    .post-category {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--secondary);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .post-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+    
+    .post-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .post-title a:hover {
+        color: var(--secondary);
+    }
+    
+    .post-excerpt {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+    
+    .post-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #eee;
+    }
+    
+    .read-more {
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* SIDEBAR */
+    .blog-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .sidebar-widget {
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .widget-title {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid var(--secondary);
+        color: var(--primary);
+    }
+    
+    .categories-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .categories-list li {
+        margin-bottom: 0.8rem;
+    }
+    
+    .categories-list a {
+        color: var(--gray);
+        text-decoration: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        transition: var(--transition);
+    }
+    
+    .categories-list a:hover {
+        color: var(--secondary);
+        padding-left: 0.5rem;
+    }
+    
+    .categories-list .count {
+        background: #f0f0f0;
+        padding: 0.2rem 0.6rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+    }
+    
+    .recent-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .recent-post {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .recent-post-image {
+        width: 80px;
+        height: 60px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+    
+    .recent-post-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .recent-post-content h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .recent-post-content a {
+        color: var(--primary);
+        text-decoration: none;
+    }
+    
+    .recent-post-content a:hover {
+        color: var(--secondary);
+    }
+    
+    .recent-post-date {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+    
+    .search-form {
+        position: relative;
+    }
+    
+    .search-input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        padding-right: 3rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        font-family: inherit;
+    }
+    
+    .search-button {
+        position: absolute;
+        right: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--secondary);
+        cursor: pointer;
+        font-size: 1.2rem;
+    }
+    
+    .newsletter-widget {
+        background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: var(--radius);
+    }
+    
+    .newsletter-widget .widget-title {
+        color: white;
+        border-bottom-color: var(--secondary);
+    }
+    
+    .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .newsletter-form input {
+        padding: 0.8rem;
+        border: none;
+        border-radius: var(--radius);
+    }
+    
+    /* BLOG CTA */
+    .blog-cta {
+        padding: 4rem 0;
+        background: #f9f9f9;
+        text-align: center;
+    }
+    
+    .blog-cta h2 {
+        margin-bottom: 1rem;
+    }
+    
+    .blog-cta p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        color: var(--gray);
+    }
+    
+    /* PAGINATION */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 3rem;
+    }
+    
+    .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .page-link:hover, .page-link.active {
+        background: var(--secondary);
+        color: white;
+        border-color: var(--secondary);
+    }
+    
+    .page-link.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    @media (max-width: 992px) {
+        .blog-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .blog-sidebar {
+            order: -1;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .blog-header h1 {
+            font-size: 2.5rem;
+        }
+        
+        .post-footer {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- HEADER -->
+    <section class="blog-header">
+        <div class="container">
+            <h1>Design Insights & Inspiration</h1>
+            <p>Explore our latest articles on interior design trends, tips, and inspiration for creating beautiful, functional spaces.</p>
+        </div>
+    </section>
+
+    <!-- BLOG CONTENT -->
+    <section class="blog-layout">
+        <div class="container" style="display: grid; grid-template-columns: 1fr 300px; gap: 3rem;">
+            <!-- MAIN CONTENT -->
+            <main class="blog-posts">
+                <!-- Featured Post -->
+                <div class="blog-post-card">
+                    <div class="post-image">
+                        <!-- Placeholder for featured image -->
+                        <div style="height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white;">
+                            <div style="text-align: center;">
+                                <i class="fas fa-star" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <h3>Featured Post</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span class="post-category">Trends</span>
+                            <span><i class="far fa-calendar"></i> March 15, 2024</span>
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                        </div>
+                        
+                        <h2 class="post-title">
+                            <a href="#">2024 Interior Design Trends: What's In and What's Out</a>
+                        </h2>
+                        
+                        <p class="post-excerpt">
+                            Discover the top interior design trends for 2024, from sustainable materials to bold color choices. Learn which trends are making a comeback and which ones are being left behind in the new year.
+                        </p>
+                        
+                        <div class="post-footer">
+                            <a href="#" class="read-more">
+                                Read Article <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <span style="color: var(--gray); font-size: 0.9rem;">
+                                <i class="far fa-eye"></i> 1,245 views
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regular Posts -->
+                {% for post in posts %}
+                <div class="blog-post-card">
+                    <div class="post-image">
+                        {% if post.featured_image %}
+                            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                        {% else %}
+                            <div style="height: 100%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                                <i class="fas fa-image" style="font-size: 2rem;"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span class="post-category">{{ post.category.name|default:"Design" }}</span>
+                            <span><i class="far fa-calendar"></i> {{ post.created_at|date:"F j, Y" }}</span>
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                        </div>
+                        
+                        <h2 class="post-title">
+                            <a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a>
+                        </h2>
+                        
+                        <p class="post-excerpt">
+                            {{ post.excerpt|truncatewords:30 }}
+                        </p>
+                        
+                        <div class="post-footer">
+                            <a href="{% url 'blog_detail' post.slug %}" class="read-more">
+                                Read Article <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <span style="color: var(--gray); font-size: 0.9rem;">
+                                <i class="far fa-eye"></i> {{ post.views }} views
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div style="text-align: center; padding: 3rem; background: white; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <i class="fas fa-newspaper" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+                    <h3>No Blog Posts Yet</h3>
+                    <p style="color: var(--gray);">Our blog is coming soon with design tips and inspiration!</p>
+                </div>
+                {% endfor %}
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="page-link disabled">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                    <a href="#" class="page-link active">1</a>
+                    <a href="#" class="page-link">2</a>
+                    <a href="#" class="page-link">3</a>
+                    <a href="#" class="page-link">4</a>
+                    <a href="#" class="page-link">5</a>
+                    <a href="#" class="page-link">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+            </main>
+
+            <!-- SIDEBAR -->
+            <aside class="blog-sidebar">
+                <!-- Search -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Search Articles</h3>
+                    <form class="search-form">
+                        <input type="text" placeholder="Search blog..." class="search-input">
+                        <button type="submit" class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Categories -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Categories</h3>
+                    <ul class="categories-list">
+                        <li>
+                            <a href="#">
+                                <span>Design Trends</span>
+                                <span class="count">12</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Color Theory</span>
+                                <span class="count">8</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Space Planning</span>
+                                <span class="count">6</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Materials & Finishes</span>
+                                <span class="count">10</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Lighting Design</span>
+                                <span class="count">5</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>DIY Tips</span>
+                                <span class="count">7</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Recent Posts</h3>
+                    <div class="recent-posts">
+                        <div class="recent-post">
+                            <div class="recent-post-image">
+                                <div style="width: 100%; height: 100%; background: #f0f0f0;"></div>
+                            </div>
+                            <div class="recent-post-content">
+                                <h4><a href="#">Small Space Solutions</a></h4>
+                                <div class="recent-post-date">March 10, 2024</div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-post">
+                            <div class="recent-post-image">
+                                <div style="width: 100%; height: 100%; background: #f0f0f0;"></div>
+                            </div>
+                            <div class="recent-post-content">
+                                <h4><a href="#">Sustainable Materials Guide</a></h4>
+                                <div class="recent-post-date">March 5, 2024</div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-post">
+                            <div class="recent-post-image">
+                                <div style="width: 100%; height: 100%; background: #f0f0f0;"></div>
+                            </div>
+                            <div class="recent-post-content">
+                                <h4><a href="#">Kitchen Lighting Essentials</a></h4>
+                                <div class="recent-post-date">February 28, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="sidebar-widget newsletter-widget">
+                    <h3 class="widget-title">Design Newsletter</h3>
+                    <p style="margin-bottom: 1.5rem; opacity: 0.9; font-size: 0.9rem;">
+                        Subscribe to receive design tips, trends, and inspiration directly in your inbox.
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn" style="background: var(--secondary); color: white; border: none;">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </form>
+                    <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 1rem;">
+                        We respect your privacy. Unsubscribe at any time.
+                    </p>
+                </div>
+
+                <!-- Tags -->
+                <div class="sidebar-widget">
+                    <h3 class="widget-title">Popular Tags</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">modern</a>
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">minimalist</a>
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">sustainable</a>
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">color</a>
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">lighting</a>
+                        <a href="#" style="display: inline-block; padding: 0.4rem 0.8rem; background: #f0f0f0; color: var(--gray); text-decoration: none; border-radius: 20px; font-size: 0.8rem;">furniture</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- BLOG CTA -->
+    <section class="blog-cta">
+        <div class="container">
+            <h2>Looking for Design Inspiration?</h2>
+            <p>Browse our portfolio of completed projects to see how we've transformed spaces for our clients.</p>
+            <a href="{% url 'portfolio' %}" class="btn">
+                <i class="fas fa-images"></i> View Our Portfolio
+            </a>
+        </div>
+    </section>
+{% endblock %}

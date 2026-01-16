@@ -1,0 +1,650 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}About Us | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ABOUT PAGE STYLES */
+    .about-header {
+        background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+    }
+    
+    .about-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .about-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+    
+    /* STORY SECTION */
+    .story-section {
+        padding: 5rem 0;
+    }
+    
+    .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+    
+    .story-image {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+    
+    .story-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    
+    .story-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+    }
+    
+    .story-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+        text-align: center;
+    }
+    
+    .stat-item {
+        padding: 1.5rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+    }
+    
+    /* TEAM SECTION */
+    .team-section {
+        padding: 5rem 0;
+        background: #f9f9f9;
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .team-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .team-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .team-image {
+        height: 300px;
+        overflow: hidden;
+    }
+    
+    .team-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .team-card:hover .team-image img {
+        transform: scale(1.05);
+    }
+    
+    .team-content {
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .team-name {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+    
+    .team-role {
+        color: var(--secondary);
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .team-social {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .team-social a {
+        color: var(--gray);
+        font-size: 1.2rem;
+        transition: var(--transition);
+    }
+    
+    .team-social a:hover {
+        color: var(--secondary);
+    }
+    
+    /* PHILOSOPHY SECTION */
+    .philosophy-section {
+        padding: 5rem 0;
+    }
+    
+    .philosophy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .philosophy-card {
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+    }
+    
+    .philosophy-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .philosophy-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    /* VALUES SECTION */
+    .values-section {
+        padding: 5rem 0;
+        background: var(--dark);
+        color: white;
+    }
+    
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .value-card {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(255,255,255,0.05);
+        border-radius: var(--radius);
+        transition: var(--transition);
+    }
+    
+    .value-card:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-5px);
+    }
+    
+    .value-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    /* TESTIMONIALS */
+    .testimonials-section {
+        padding: 5rem 0;
+    }
+    
+    .testimonial-slider {
+        max-width: 800px;
+        margin: 3rem auto 0;
+        position: relative;
+    }
+    
+    .testimonial-slide {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        display: none;
+    }
+    
+    .testimonial-slide.active {
+        display: block;
+    }
+    
+    .testimonial-quote {
+        font-size: 1.2rem;
+        font-style: italic;
+        margin-bottom: 2rem;
+        color: var(--gray);
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .slider-controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .slider-dot {
+        width: 12px;
+        height: 12px;
+        background: #ddd;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .slider-dot.active {
+        background: var(--secondary);
+        transform: scale(1.2);
+    }
+    
+    /* CTA */
+    .about-cta {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+        color: white;
+        text-align: center;
+    }
+    
+    .about-cta h2 {
+        color: white;
+        margin-bottom: 1rem;
+    }
+    
+    .about-cta p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+        .story-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .story-stats {
+            grid-template-columns: 1fr;
+        }
+        
+        .testimonial-slide {
+            padding: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Testimonial Slider
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        
+        function showSlide(n) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show current slide
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            
+            currentSlide = n;
+        }
+        
+        // Initialize first slide
+        showSlide(0);
+        
+        // Auto-rotate slides every 5 seconds
+        setInterval(() => {
+            let nextSlide = currentSlide + 1;
+            if (nextSlide >= slides.length) nextSlide = 0;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Dot click handlers
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+    <!-- HEADER -->
+    <section class="about-header">
+        <div class="container">
+            <h1>About Aristo Studio</h1>
+            <p>We believe that great design transforms not just spaces, but lives. Since 2015, we've been creating beautiful, functional interiors that reflect our clients' personalities and enhance their daily experiences.</p>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-image">
+                    <!-- Placeholder for studio image -->
+                    <div style="height: 400px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                        <div style="text-align: center;">
+                            <i class="fas fa-camera" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <p>Studio Image</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-content">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2015 by lead designer Alexandra Romanov, Aristo Studio began as a small boutique firm with a big vision: to bring sophisticated, timeless design to residential and commercial spaces.</p>
+                    
+                    <p>What started as a one-woman studio has grown into a team of passionate designers, project managers, and visual artists. Over the years, we've completed hundreds of projects, from cozy apartments to luxury estates, and from startup offices to established corporate headquarters.</p>
+                    
+                    <p>Our philosophy is simple: great design should be both beautiful and functional. We believe that every space tells a story, and we're passionate about helping our clients tell theirs through thoughtful, intentional design.</p>
+                    
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">9+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-number">250+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Meet Our Team</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    Passionate designers dedicated to creating beautiful, functional spaces.
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Team Member 1 -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <!-- Placeholder for team member photo -->
+                        <div style="height: 100%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                            <i class="fas fa-user" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Alexandra Romanov</h3>
+                        <div class="team-role">Founder & Lead Designer</div>
+                        <p>With over 15 years in interior design, Alexandra brings a keen eye for detail and a passion for creating timeless spaces.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <div style="height: 100%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                            <i class="fas fa-user" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Marcus Chen</h3>
+                        <div class="team-role">Senior Designer</div>
+                        <p>Specializing in modern and contemporary design, Marcus brings innovative solutions and technical expertise to every project.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card">
+                    <div class="team-image">
+                        <div style="height: 100%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                            <i class="fas fa-user" style="font-size: 4rem;"></i>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Sophia Rodriguez</h3>
+                        <div class="team-role">Project Manager</div>
+                        <p>Sophia ensures every project runs smoothly, managing timelines, budgets, and coordinating with contractors and vendors.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESIGN PHILOSOPHY -->
+    <section class="philosophy-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Our Design Philosophy</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    The principles that guide every project we undertake.
+                </p>
+            </div>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Client-Centered Design</h3>
+                    <p>Every design starts with understanding our clients' needs, lifestyle, and vision. We create spaces that reflect who they are.</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Balance & Harmony</h3>
+                    <p>We believe in creating spaces that balance aesthetics with functionality, and harmony between different elements.</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Design</h3>
+                    <p>We prioritize eco-friendly materials and practices, creating beautiful spaces that are also kind to the environment.</p>
+                </div>
+                
+                <div class="philosophy-card">
+                    <div class="philosophy-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Timeless Elegance</h3>
+                    <p>We create designs that stand the test of time, avoiding trends in favor of enduring style and quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR VALUES -->
+    <section class="values-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: white;">Our Core Values</h2>
+                <p style="max-width: 700px; margin: 0 auto; opacity: 0.9;">
+                    The principles that guide everything we do at Aristo Studio.
+                </p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>We pursue perfection in every detail, delivering exceptional quality in all our work.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>We believe in transparent communication, honesty, and building trust with our clients.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We embrace creativity and new ideas, constantly pushing the boundaries of design.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>We work closely with clients, contractors, and artisans to bring visions to life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Client Testimonials</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    Hear what our clients have to say about working with us.
+                </p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-slide">
+                    <div class="testimonial-quote">
+                        "Aristo Studio transformed our outdated home into a modern masterpiece. Their attention to detail and professionalism was exceptional. They listened to our needs and delivered beyond our expectations."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: #e0e0e0;"></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;">Sarah & Michael Johnson</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Full Home Renovation</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-slide">
+                    <div class="testimonial-quote">
+                        "Working with the Aristo team was a pleasure from start to finish. They understood our brand vision and created an office space that perfectly reflects our company culture while boosting productivity."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: #e0e0e0;"></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;">David Chen</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Tech Startup Office</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-slide">
+                    <div class="testimonial-quote">
+                        "The kitchen renovation was seamless with Aristo Studio managing everything. They sourced unique materials and handled all contractor coordination. We couldn't be happier with the result!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background: #e0e0e0;"></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.3rem;">Lisa Rodriguez</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Kitchen Remodel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+        <div class="container">
+            <h2>Ready to Work With Us?</h2>
+            <p>Let's discuss your project and create something beautiful together. Schedule your free consultation today.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                <a href="{% url 'contact' %}" class="btn" style="background: var(--secondary);">
+                    <i class="fas fa-calendar-alt"></i> Book Consultation
+                </a>
+                <a href="{% url 'portfolio' %}" class="btn" style="background: transparent; border: 2px solid white;">
+                    <i class="fas fa-images"></i> View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

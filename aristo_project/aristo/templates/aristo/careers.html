@@ -1,0 +1,796 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Careers | Join Our Team | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* CAREERS PAGE STYLES */
+    .careers-header {
+        background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+    }
+    
+    .careers-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .careers-header p {
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+    
+    /* OPEN POSITIONS */
+    .open-positions {
+        padding: 5rem 0;
+    }
+    
+    .positions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .position-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-left: 4px solid var(--secondary);
+    }
+    
+    .position-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .position-type {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--secondary);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .position-title {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+    
+    .position-details {
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+        background: #f9f9f9;
+        border-radius: var(--radius);
+    }
+    
+    .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.8rem;
+        color: var(--gray);
+    }
+    
+    .detail-item i {
+        color: var(--secondary);
+        margin-right: 0.8rem;
+        width: 20px;
+    }
+    
+    .position-requirements {
+        margin-top: 1.5rem;
+    }
+    
+    .requirements-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 1rem;
+    }
+    
+    .requirements-list li {
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: flex-start;
+    }
+    
+    .requirements-list li:before {
+        content: "•";
+        color: var(--secondary);
+        font-weight: bold;
+        margin-right: 0.8rem;
+    }
+    
+    /* COLLABORATION SECTION */
+    .collaboration-section {
+        padding: 5rem 0;
+        background: #f9f9f9;
+    }
+    
+    .collaboration-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2.5rem;
+        box-shadow: var(--shadow);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .collaboration-card h2 {
+        color: var(--secondary);
+        margin-bottom: 1rem;
+    }
+    
+    /* APPLICATION FORM */
+    .application-form-section {
+        padding: 5rem 0;
+    }
+    
+    .application-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .application-form {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .form-header h2 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-header p {
+        color: var(--gray);
+    }
+    
+    .form-section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .form-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+    }
+    
+    .section-title i {
+        color: var(--secondary);
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--gray);
+    }
+    
+    .form-label .required {
+        color: #e74c3c;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    
+    select.form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+        padding-right: 2.5rem;
+    }
+    
+    .file-upload {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .file-input {
+        position: absolute;
+        font-size: 100px;
+        right: 0;
+        top: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+    
+    .file-label {
+        display: block;
+        padding: 0.8rem 1rem;
+        background: #f8f9fa;
+        border: 1px dashed #ddd;
+        border-radius: var(--radius);
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .file-label:hover {
+        background: #e9ecef;
+    }
+    
+    .file-label i {
+        margin-right: 0.5rem;
+        color: var(--secondary);
+    }
+    
+    .file-name {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--gray);
+        display: none;
+    }
+    
+    .form-help {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin-top: 0.5rem;
+    }
+    
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .checkbox-group input {
+        margin-top: 0.3rem;
+    }
+    
+    .submit-section {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 3rem;
+        border-top: 2px solid #f0f0f0;
+    }
+    
+    .submit-btn {
+        padding: 1rem 3rem;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+    
+    /* WHY JOIN US */
+    .benefits-section {
+        padding: 5rem 0;
+        background: var(--dark);
+        color: white;
+    }
+    
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .benefit-card {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(255,255,255,0.05);
+        border-radius: var(--radius);
+        transition: var(--transition);
+    }
+    
+    .benefit-card:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-5px);
+    }
+    
+    .benefit-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .positions-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .application-form {
+            padding: 2rem;
+        }
+        
+        .careers-header h1 {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // File upload preview
+    document.addEventListener('DOMContentLoaded', function() {
+        const fileInput = document.getElementById('resume');
+        const fileName = document.getElementById('file-name');
+        
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = this.files[0].name;
+                    fileName.style.display = 'block';
+                }
+            });
+        }
+        
+        // Form validation
+        const applicationForm = document.getElementById('career-application-form');
+        if (applicationForm) {
+            applicationForm.addEventListener('submit', function(e) {
+                const resumeInput = document.getElementById('resume');
+                if (resumeInput && !resumeInput.files[0]) {
+                    e.preventDefault();
+                    alert('Please upload your resume');
+                    resumeInput.focus();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+    <!-- HEADER -->
+    <section class="careers-header">
+        <div class="container">
+            <h1>Join Our Creative Team</h1>
+            <p>At Aristo Studio, we're passionate about creating beautiful spaces and building a team of talented, creative professionals. If you share our passion for design, we'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- OPEN POSITIONS -->
+    <section class="open-positions">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Current Openings</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">
+                    We're always looking for talented individuals to join our team. Here are our current openings:
+                </p>
+            </div>
+            
+            <div class="positions-grid">
+                <!-- Position 1 -->
+                <div class="position-card">
+                    <span class="position-type">Full-Time</span>
+                    <h3 class="position-title">Interior Designer</h3>
+                    <p>We're seeking a creative Interior Designer with 3+ years of experience to join our residential design team.</p>
+                    
+                    <div class="position-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>On-site / Hybrid</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>3+ years experience</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Degree in Interior Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="position-requirements">
+                        <h4>Key Responsibilities:</h4>
+                        <ul class="requirements-list">
+                            <li>Develop design concepts and presentations</li>
+                            <li>Create detailed drawings and specifications</li>
+                            <li>Manage client relationships and projects</li>
+                            <li>Source materials and furnishings</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Position 2 -->
+                <div class="position-card">
+                    <span class="position-type">Contract</span>
+                    <h3 class="position-title">3D Visualizer</h3>
+                    <p>Create stunning 3D renderings and visualizations for our high-end residential and commercial projects.</p>
+                    
+                    <div class="position-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Remote / On-site</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>2+ years experience</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-laptop"></i>
+                            <span>3ds Max, V-Ray, Photoshop</span>
+                        </div>
+                    </div>
+                    
+                    <div class="position-requirements">
+                        <h4>Key Responsibilities:</h4>
+                        <ul class="requirements-list">
+                            <li>Create photorealistic 3D renderings</li>
+                            <li>Develop animations and walkthroughs</li>
+                            <li>Collaborate with design team</li>
+                            <li>Maintain visual quality standards</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Position 3 -->
+                <div class="position-card">
+                    <span class="position-type">Internship</span>
+                    <h3 class="position-title">Design Intern</h3>
+                    <p>Summer internship for design students looking to gain hands-on experience in a professional design studio.</p>
+                    
+                    <div class="position-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>On-site</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Summer 2024 (3 months)</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Current design student</span>
+                        </div>
+                    </div>
+                    
+                    <div class="position-requirements">
+                        <h4>What You'll Learn:</h4>
+                        <ul class="requirements-list">
+                            <li>Assist senior designers on projects</li>
+                            <li>Material sourcing and sampling</li>
+                            <li>Presentation development</li>
+                            <li>Client meeting preparation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: var(--gray);">Don't see a perfect match? We're always interested in talented individuals.</p>
+                <a href="#application-form" class="btn" style="margin-top: 1rem;">
+                    <i class="fas fa-paper-plane"></i> Submit General Application
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY JOIN US -->
+    <section class="benefits-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: white;">Why Join Aristo Studio?</h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.9;">
+                    We believe in creating not just beautiful spaces, but also a beautiful work environment for our team.
+                </p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Creative Freedom</h3>
+                    <p>Work on diverse projects with the creative freedom to express your design vision.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaborative Team</h3>
+                    <p>Join a supportive team of passionate designers who collaborate and learn from each other.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Growth Opportunities</h3>
+                    <p>Professional development and growth opportunities in a fast-growing design firm.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Premium Projects</h3>
+                    <p>Work on high-end residential and commercial projects with discerning clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLABORATION SECTION -->
+    <section class="collaboration-section">
+        <div class="container">
+            <div class="collaboration-card">
+                <h2><i class="fas fa-handshake"></i> Freelance & Collaboration</h2>
+                <p>Are you a freelance designer, architect, photographer, or contractor? We're always looking to expand our network of talented professionals for project collaborations.</p>
+                
+                <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(212, 175, 55, 0.1); border-radius: var(--radius);">
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem;">We're looking for:</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Architects</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Photographers</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Contractors</p>
+                        </div>
+                        <div>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Furniture Makers</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Artists</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary);"></i> Stylists</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 1.5rem;">If you're interested in collaborating with us, please use the application form below and select "Freelance Collaboration" as the position.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLICATION FORM -->
+    <section class="application-form-section" id="application-form">
+        <div class="container">
+            <div class="application-container">
+                <div class="form-header">
+                    <h2>Application Form</h2>
+                    <p>Fill out the form below to apply for a position or submit a collaboration inquiry.</p>
+                </div>
+                
+                <form id="career-application-form" method="POST" action="{% url 'careers' %}" enctype="multipart/form-data" class="application-form">
+                    {% csrf_token %}
+                    
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-user"></i>
+                            <h3>Personal Information</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    Full Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">
+                                    Phone Number <span class="required">*</span>
+                                </label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="linkedin" class="form-label">
+                                    LinkedIn Profile
+                                </label>
+                                <input type="url" id="linkedin" name="linkedin" class="form-control" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Position Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>Position Information</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="job_type" class="form-label">
+                                    Position Applying For <span class="required">*</span>
+                                </label>
+                                <select id="job_type" name="job_type" class="form-control" required>
+                                    <option value="">Select a position</option>
+                                    <option value="designer">Interior Designer</option>
+                                    <option value="visualizer">3D Visualizer</option>
+                                    <option value="intern">Design Intern</option>
+                                    <option value="freelance">Freelance Collaboration</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience" class="form-label">
+                                    Years of Experience <span class="required">*</span>
+                                </label>
+                                <select id="experience" name="years_experience" class="form-control" required>
+                                    <option value="">Select experience</option>
+                                    <option value="0">No experience (Student)</option>
+                                    <option value="1">1-2 years</option>
+                                    <option value="3">3-5 years</option>
+                                    <option value="6">6-10 years</option>
+                                    <option value="11">10+ years</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="portfolio_link" class="form-label">
+                                    Portfolio/Website Link <span class="required">*</span>
+                                </label>
+                                <input type="url" id="portfolio_link" name="portfolio_link" class="form-control" required placeholder="https://yourportfolio.com">
+                                <div class="form-help">Please provide a link to your online portfolio, Behance, or website.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Documents -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Documents</h3>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="resume" class="form-label">
+                                    Resume/CV <span class="required">*</span>
+                                </label>
+                                <div class="file-upload">
+                                    <input type="file" id="resume" name="resume" class="file-input" accept=".pdf,.doc,.docx" required>
+                                    <label for="resume" class="file-label">
+                                        <i class="fas fa-upload"></i> Choose File (PDF, DOC, DOCX)
+                                    </label>
+                                    <div id="file-name" class="file-name"></div>
+                                </div>
+                                <div class="form-help">Maximum file size: 10MB. We accept PDF, DOC, and DOCX formats.</div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="cover_letter" class="form-label">
+                                    Cover Letter <span class="required">*</span>
+                                </label>
+                                <textarea id="cover_letter" name="cover_letter" class="form-control" rows="6" required placeholder="Tell us about yourself, your design philosophy, and why you're interested in joining Aristo Studio..."></textarea>
+                                <div class="form-help">Please include your design philosophy and why you're interested in this position.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Information -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Additional Information</h3>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="additional_info" class="form-label">
+                                Anything else you'd like to share?
+                            </label>
+                            <textarea id="additional_info" name="additional_info" class="form-control" rows="4" placeholder="Any additional information, questions, or comments..."></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="availability" name="availability" required>
+                                <label for="availability" style="font-size: 0.9rem;">
+                                    I confirm that I am available to work in the location specified for this position and can start within the required timeframe.
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="privacy" name="privacy" required>
+                                <label for="privacy" style="font-size: 0.9rem;">
+                                    I have read and agree to the <a href="#" style="color: var(--secondary);">Privacy Policy</a>. I consent to Aristo Studio processing my personal data for recruitment purposes.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Section -->
+                    <div class="submit-section">
+                        <button type="submit" class="btn submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Application
+                        </button>
+                        <p style="color: var(--gray); margin-top: 1rem; font-size: 0.9rem;">
+                            You'll receive a confirmation email once your application is submitted successfully.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PROCESS INFO -->
+    <section style="padding: 3rem 0; background: #f9f9f9;">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 1.5rem;">Application Process</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: left;">
+                    <div>
+                        <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">1. Application Review</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">We review all applications within 5-7 business days.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">2. Initial Interview</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Selected candidates will be invited for an initial video interview.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">3. Design Challenge</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Shortlisted candidates may be asked to complete a design exercise.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">4. Final Interview</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Meet with our design directors for a final discussion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

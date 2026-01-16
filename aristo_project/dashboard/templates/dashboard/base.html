@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard | Aristo Studio{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --header-height: 70px;
+            --primary: #1a1a1a;
+            --secondary: #d4af37;
+            --accent: #8b7355;
+            --light: #f8f8f8;
+            --dark: #111111;
+            --gray: #666666;
+            --light-gray: #f0f0f0;
+            --radius: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--primary);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .brand-text h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .brand-text p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 0.2rem;
+        }
+        
+        .sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+        }
+        
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .nav-section h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 2rem 0.5rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .nav-count {
+            margin-left: auto;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .user-details h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .user-details p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .logout-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+        
+        /* HEADER */
+        .header {
+            height: var(--header-height);
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            background: var(--light-gray);
+        }
+        
+        .page-title h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .header-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .header-action:hover {
+            background: #e0e0e0;
+            transform: translateY(-1px);
+        }
+        
+        /* NOTIFICATIONS */
+        .notifications {
+            position: relative;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .notifications-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 320px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: 10px;
+            z-index: 1000;
+            border: 1px solid #eee;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .notification-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notification-header h4 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .notification-header a {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .notification-items {
+            padding: 0.5rem;
+        }
+        
+        .notification-item {
+            padding: 0.8rem;
+            border-radius: var(--radius);
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .notification-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .notification-item.unread {
+            background: #f0f7ff;
+        }
+        
+        .notification-item-content {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+        
+        .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .notification-icon.lead {
+            background: #3498db;
+        }
+        
+        .notification-icon.application {
+            background: #9b59b6;
+        }
+        
+        .notification-details {
+            flex: 1;
+        }
+        
+        .notification-message {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .notification-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .notification-empty {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        .notification-footer {
+            padding: 0.8rem 1rem;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .notification-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .current-time {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* CONTENT AREA */
+        .content-area {
+            padding: 2rem;
+        }
+        
+        .content-header {
+            margin-bottom: 2rem;
+        }
+        
+        .content-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .content-header p {
+            color: var(--gray);
+            max-width: 600px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+            
+            .content-area {
+                padding: 1.5rem;
+            }
+            
+            .header-action span {
+                display: none;
+            }
+            
+            .notifications-dropdown {
+                width: 280px;
+                right: -50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 0.5rem;
+            }
+            
+            .content-area {
+                padding: 1rem;
+            }
+            
+            .notifications-dropdown {
+                width: 250px;
+                right: -100px;
+            }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Aristo Studio</h2>
+                    <p>Admin Dashboard</p>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3>Main</h3>
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'dashboard_home' %}" class="nav-link {% if request.path == '/dashboard/' %}active{% endif %}">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Business</h3>
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'leads_list' %}" class="nav-link {% if 'leads' in request.path %}active{% endif %}">
+                            <i class="fas fa-users"></i>
+                            <span>Leads</span>
+                            {% if request.session.new_leads_count %}
+                            <span class="nav-count" id="sidebarLeadCount">{{ request.session.new_leads_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'applications_list' %}" class="nav-link {% if 'applications' in request.path %}active{% endif %}">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Career Applications</span>
+                            {% if request.session.new_applications_count %}
+                            <span class="nav-count" id="sidebarAppCount">{{ request.session.new_applications_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Content</h3>
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'projects_manage' %}" class="nav-link {% if 'projects' in request.path and 'dashboard' in request.path %}active{% endif %}">
+                            <i class="fas fa-images"></i>
+                            <span>Portfolio Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'blog_manage' %}" class="nav-link {% if 'blog' in request.path and 'dashboard' in request.path %}active{% endif %}">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Blog Posts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Settings</h3>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/admin/" target="_blank" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Django Admin</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'analytics_dashboard' %}" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+                <div class="user-details">
+                    <h4>{{ user.username }}</h4>
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <form method="POST" action="{% url 'dashboard_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+    
+    <!-- OVERLAY FOR MOBILE -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <a href="{% url 'home' %}" target="_blank" class="header-action">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>View Site</span>
+                </a>
+                
+                <div class="notifications" id="notificationsDropdown">
+                    <a href="#" class="header-action" onclick="toggleNotifications(event)">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </a>
+                    <div class="notifications-dropdown" id="notificationsList">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <a href="#" onclick="markAllAsRead(event)">Mark all as read</a>
+                        </div>
+                        <div class="notification-items" id="notificationItems">
+                            <div class="notification-empty">Loading notifications...</div>
+                        </div>
+                        <div class="notification-footer">
+                            <a href="{% url 'leads_list' %}">View all notifications</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="current-time">
+                    <span id="currentTime">{% now "h:i A" %}</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            {% block content %}
+            <!-- Content will be inserted here -->
+            {% endblock %}
+        </div>
+    </main>
+    
+    <script>
+        // Mobile menu toggle
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const menuToggle = document.getElementById('menuToggle');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+        
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+            document.getElementById('currentTime').textContent = timeString;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 60000);
+        
+        // Add active class to current page link
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Notification functionality
+        async function loadNotifications() {
+            try {
+                const response = await fetch('/dashboard/notifications/');
+                const data = await response.json();
+                
+                // Update notification count
+                const totalCount = data.total_notifications || 0;
+                document.getElementById('notificationCount').textContent = totalCount;
+                
+                // Update sidebar counts
+                const sidebarLeadCount = document.getElementById('sidebarLeadCount');
+                const sidebarAppCount = document.getElementById('sidebarAppCount');
+                
+                if (sidebarLeadCount) {
+                    sidebarLeadCount.textContent = data.new_leads_count || 0;
+                }
+                
+                if (sidebarAppCount) {
+                    sidebarAppCount.textContent = data.new_applications_count || 0;
+                }
+                
+                // Update notification items
+                const notificationItems = document.getElementById('notificationItems');
+                if (data.notifications && data.notifications.length > 0) {
+                    notificationItems.innerHTML = data.notifications.map(notif => `
+                        <a href="${notif.url}" class="notification-item unread">
+                            <div class="notification-item-content">
+                                <div class="notification-icon ${notif.type}">
+                                    <i class="fas fa-${notif.type === 'lead' ? 'user' : 'file-alt'}"></i>
+                                </div>
+                                <div class="notification-details">
+                                    <div class="notification-message">${notif.message}</div>
+                                    <div class="notification-time">${notif.time}</div>
+                                </div>
+                            </div>
+                        </a>
+                    `).join('');
+                } else {
+                    notificationItems.innerHTML = '<div class="notification-empty">No notifications</div>';
+                }
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+        
+        function toggleNotifications(event) {
+            event.preventDefault();
+            const dropdown = document.getElementById('notificationsList');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            
+            // Load notifications if not loaded
+            if (dropdown.style.display === 'block') {
+                loadNotifications();
+            }
+        }
+        
+        function markAllAsRead(event) {
+            event.preventDefault();
+            // In a real app, you would mark notifications as read in the database
+            document.getElementById('notificationCount').textContent = '0';
+            document.getElementById('notificationsList').style.display = 'none';
+            
+            // Clear sidebar counts
+            const sidebarLeadCount = document.getElementById('sidebarLeadCount');
+            const sidebarAppCount = document.getElementById('sidebarAppCount');
+            
+            if (sidebarLeadCount) sidebarLeadCount.textContent = '0';
+            if (sidebarAppCount) sidebarAppCount.textContent = '0';
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (event) => {
+            const dropdown = document.getElementById('notificationsList');
+            const button = document.querySelector('.notifications .header-action');
+            
+            if (dropdown && button && !dropdown.contains(event.target) && !button.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+        
+        // Load notifications on page load
+        setTimeout(loadNotifications, 1000);
+        // Refresh notifications every 30 seconds
+        setInterval(loadNotifications, 30000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

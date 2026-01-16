@@ -1,0 +1,523 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Application Details | Aristo Studio{% endblock %}
+
+{% block page_title %}Application Details{% endblock %}
+
+{% block extra_css %}
+<style>
+    .application-header {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--secondary);
+    }
+    
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    .applicant-info h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .applicant-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        flex-wrap: wrap;
+    }
+    
+    .application-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .content-columns {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+    }
+    
+    @media (max-width: 1024px) {
+        .content-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .application-details {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .detail-section {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .detail-section:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .section-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .section-title i {
+        color: var(--secondary);
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .info-item label {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--gray);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.3rem;
+    }
+    
+    .info-item p {
+        font-size: 1rem;
+        color: var(--primary);
+        word-break: break-word;
+    }
+    
+    .content-box {
+        background: #f8f9fa;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        font-family: inherit;
+    }
+    
+    /* ACTION PANEL */
+    .action-panel {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+        background: var(--secondary);
+        color: var(--dark);
+    }
+    
+    .btn-primary:hover {
+        background: #c9a42f;
+        transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+        background: var(--light-gray);
+        color: var(--primary);
+    }
+    
+    .btn-secondary:hover {
+        background: #e0e0e0;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #c0392b;
+    }
+    
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 2rem;
+    }
+    
+    .job-badge {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--secondary);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .experience-badge {
+        background: #e8f5e9;
+        color: #388e3c;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .notes-box {
+        background: #fff8e1;
+        border-left: 4px solid #ffc107;
+        padding: 1rem;
+        border-radius: var(--radius);
+        margin-top: 1rem;
+    }
+    
+    .notes-box h4 {
+        color: #f57c00;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .notes-box p {
+        color: #5d4037;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
+    
+    .file-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--secondary);
+        color: var(--dark);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+    
+    .file-download:hover {
+        background: #c9a42f;
+        transform: translateY(-2px);
+    }
+    
+    .external-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--secondary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .external-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- APPLICATION HEADER -->
+    <div class="application-header">
+        <div class="header-content">
+            <div class="applicant-info">
+                <h1>{{ application.name }}</h1>
+                <div class="applicant-meta">
+                    <span class="job-badge">{{ application.get_job_type_display }}</span>
+                    <span><i class="far fa-envelope"></i> {{ application.email }}</span>
+                    <span><i class="fas fa-phone"></i> {{ application.phone }}</span>
+                    <span><i class="far fa-clock"></i> {{ application.applied_at|date:"F d, Y" }}</span>
+                </div>
+            </div>
+            <div class="application-actions">
+                <a href="mailto:{{ application.email }}" class="btn btn-primary">
+                    <i class="fas fa-reply"></i> Email
+                </a>
+                <a href="{% url 'applications_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-columns">
+        <!-- APPLICATION DETAILS -->
+        <div class="application-details">
+            <!-- PERSONAL INFORMATION -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-user-circle"></i> Personal Information
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p>{{ application.name }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p><a href="mailto:{{ application.email }}">{{ application.email }}</a></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p><a href="tel:{{ application.phone }}">{{ application.phone }}</a></p>
+                    </div>
+                    <div class="info-item">
+                        <label>Years of Experience</label>
+                        <p>
+                            <span class="experience-badge">
+                                {{ application.years_experience }} year{{ application.years_experience|pluralize }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFESSIONAL LINKS -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-link"></i> Professional Links
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Resume</label>
+                        <p>
+                            <a href="{% url 'download_resume' application.id %}" class="file-download">
+                                <i class="fas fa-download"></i> Download Resume
+                            </a>
+                        </p>
+                    </div>
+                    
+                    {% if application.portfolio_link %}
+                    <div class="info-item">
+                        <label>Portfolio Link</label>
+                        <p>
+                            <a href="{{ application.portfolio_link }}" target="_blank" class="external-link">
+                                {{ application.portfolio_link|truncatechars:30 }}
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </p>
+                    </div>
+                    {% endif %}
+                    
+                    {% if application.linkedin_profile %}
+                    <div class="info-item">
+                        <label>LinkedIn Profile</label>
+                        <p>
+                            <a href="{{ application.linkedin_profile }}" target="_blank" class="external-link">
+                                LinkedIn Profile
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- COVER LETTER -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i> Cover Letter
+                </h2>
+                <div class="content-box">
+                    {{ application.cover_letter|linebreaks }}
+                </div>
+            </div>
+
+            {% if application.additional_info %}
+            <!-- ADDITIONAL INFORMATION -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-sticky-note"></i> Additional Information
+                </h2>
+                <div class="content-box">
+                    {{ application.additional_info|linebreaks }}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if notes %}
+            <!-- SAVED NOTES -->
+            <div class="notes-box">
+                <h4><i class="fas fa-sticky-note"></i> Internal Notes</h4>
+                <p>{{ notes }}</p>
+            </div>
+            {% endif %}
+
+            <!-- APPLICATION META -->
+            <div class="detail-section">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i> Application Details
+                </h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Applied Position</label>
+                        <p>{{ application.get_job_type_display }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Application Date</label>
+                        <p>{{ application.applied_at|date:"F d, Y - h:i A" }}</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Application ID</label>
+                        <p>#{{ application.id }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION PANEL -->
+        <div class="action-panel">
+            <h2 class="section-title">
+                <i class="fas fa-cog"></i> Actions
+            </h2>
+            
+            <!-- INTERNAL NOTES -->
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="notes">Internal Notes</label>
+                    <textarea id="notes" name="notes" placeholder="Add internal notes about this application...">{{ notes }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" name="save_notes" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Notes
+                    </button>
+                </div>
+            </form>
+            
+            <!-- QUICK ACTIONS -->
+            <div class="action-buttons">
+                <a href="mailto:{{ application.email }}?subject=Re: Your application to Aristo Studio&body=Dear {{ application.name }},%0D%0A%0D%0AThank you for your application for the {{ application.get_job_type_display }} position.%0D%0A%0D%0AWe have received your application and will review it carefully.%0D%0A%0D%0ABest regards,%0D%0AAristo Studio Team" 
+                   class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Send Response Template
+                </a>
+                
+                <a href="{% url 'download_resume' application.id %}" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Download Resume
+                </a>
+                
+                {% if application.linkedin_profile %}
+                <a href="{{ application.linkedin_profile }}" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-linkedin"></i> View LinkedIn
+                </a>
+                {% endif %}
+                
+                {% if application.portfolio_link %}
+                <a href="{{ application.portfolio_link }}" target="_blank" class="btn btn-secondary">
+                    <i class="fas fa-briefcase"></i> View Portfolio
+                </a>
+                {% endif %}
+                
+                <form method="POST" action="" style="margin-top: 0.5rem;">
+                    {% csrf_token %}
+                    <button type="submit" name="delete" class="btn btn-danger" style="width: 100%;" onclick="return confirm('Are you sure you want to delete this application? This action cannot be undone.')">
+                        <i class="fas fa-trash"></i> Delete Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auto-expand textarea
+            const textarea = document.getElementById('notes');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+                
+                // Set initial height
+                setTimeout(() => {
+                    textarea.style.height = 'auto';
+                    textarea.style.height = (textarea.scrollHeight) + 'px';
+                }, 100);
+            }
+            
+            // Save notes animation
+            const notesForm = document.querySelector('form');
+            if (notesForm) {
+                notesForm.addEventListener('submit', function(e) {
+                    const submitBtn = this.querySelector('button[name="save_notes"]');
+                    if (submitBtn) {
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                        submitBtn.disabled = true;
+                    }
+                });
+            }
+            
+            // Add confirmation for external links
+            document.querySelectorAll('.external-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!confirm('This will open an external website. Continue?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

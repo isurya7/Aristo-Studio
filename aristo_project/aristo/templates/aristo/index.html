@@ -1,0 +1,266 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Aristo Studio | Premium Interior Design{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* HERO SECTION */
+    .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                    url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        margin-top: -80px;
+        padding-top: 120px;
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+    
+    /* FEATURED SECTION */
+    .featured-section {
+        padding: 5rem 0;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .section-title h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .section-title p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    
+    .project-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+    
+    .project-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .project-image {
+        height: 250px;
+        overflow: hidden;
+    }
+    
+    .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-image img {
+        transform: scale(1.05);
+    }
+    
+    .project-content {
+        padding: 1.5rem;
+    }
+    
+    .project-meta {
+        display: flex;
+        gap: 1rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    /* SERVICES */
+    .services-section {
+        padding: 5rem 0;
+        background: #f9f9f9;
+    }
+    
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+    
+    .service-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .service-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+    
+    /* CTA */
+    .cta-section {
+        padding: 5rem 0;
+        text-align: center;
+        background: var(--dark);
+        color: white;
+    }
+    
+    .cta-section h2 {
+        color: white;
+        margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transform Your Space With Elegant Design</h1>
+            <p>Aristo Studio specializes in creating sophisticated, functional interiors that reflect your unique style and enhance your lifestyle.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'portfolio' %}" class="btn">View Our Portfolio</a>
+                <a href="{% url 'contact' %}" class="btn" style="background: transparent; border: 2px solid white;">Book Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Projects</h2>
+                <p>Discover our latest interior design transformations that blend aesthetics with functionality</p>
+            </div>
+            
+            <div class="projects-grid">
+                {% for project in featured_projects %}
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+                    </div>
+                    <div class="project-content">
+                        <h3>{{ project.title }}</h3>
+                        <div class="project-meta">
+                            <span>{{ project.style }}</span>
+                            <span>•</span>
+                            <span>{{ project.room_type }}</span>
+                        </div>
+                        <a href="{% url 'project_detail' project.slug %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Project</a>
+                    </div>
+                </div>
+                {% empty %}
+                <p>No featured projects yet. Check back soon!</p>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="{% url 'portfolio' %}" class="btn">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive interior design solutions tailored to your needs</p>
+            </div>
+            
+            <div class="services-grid">
+                {% for service in services %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="{{ service.icon }}"></i>
+                    </div>
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.description|truncatewords:20 }}</p>
+                </div>
+                {% empty %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Residential Design</h3>
+                    <p>Complete home transformations that reflect your personal style</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Commercial Design</h3>
+                    <p>Professional spaces designed to impress clients and boost productivity</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Consultation</h3>
+                    <p>Expert advice on color schemes, furniture selection, and space planning</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Begin Your Design Journey?</h2>
+            <p>Schedule a free consultation with our design team. Let's discuss your vision and create something beautiful together.</p>
+            <a href="{% url 'contact' %}" class="btn">Get Started Today</a>
+        </div>
+    </section>
+{% endblock %}

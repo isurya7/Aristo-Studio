@@ -1,0 +1,325 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Portfolio | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* PORTFOLIO PAGE STYLES */
+    .portfolio-header {
+        background: var(--dark);
+        color: white;
+        padding: 4rem 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .portfolio-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .portfolio-header p {
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0.9;
+    }
+    
+    .filter-section {
+        background: white;
+        padding: 2rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 3rem;
+    }
+    
+    .filter-form {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .filter-group label {
+        font-weight: 500;
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+    
+    select {
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        background: white;
+        min-width: 150px;
+    }
+    
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .project-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .project-image {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .project-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover .project-image img {
+        transform: scale(1.05);
+    }
+    
+    .project-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--secondary);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .project-content {
+        padding: 1.5rem;
+    }
+    
+    .project-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .project-meta {
+        display: flex;
+        gap: 1rem;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .project-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    
+    .project-excerpt {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+    
+    .no-projects {
+        text-align: center;
+        padding: 4rem;
+        color: var(--gray);
+        font-size: 1.1rem;
+    }
+    
+    .no-projects i {
+        font-size: 3rem;
+        color: #ddd;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    @media (max-width: 768px) {
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .filter-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .filter-group {
+            width: 100%;
+        }
+        
+        select {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Simple filtering with JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+        const styleFilter = document.getElementById('style-filter');
+        const roomFilter = document.getElementById('room-filter');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        function filterProjects() {
+            const selectedStyle = styleFilter.value;
+            const selectedRoom = roomFilter.value;
+            
+            projectCards.forEach(card => {
+                const style = card.getAttribute('data-style');
+                const room = card.getAttribute('data-room');
+                
+                const styleMatch = selectedStyle === 'all' || style === selectedStyle;
+                const roomMatch = selectedRoom === 'all' || room === selectedRoom;
+                
+                if (styleMatch && roomMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        if (styleFilter) styleFilter.addEventListener('change', filterProjects);
+        if (roomFilter) roomFilter.addEventListener('change', filterProjects);
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+    <!-- PORTFOLIO HEADER -->
+    <section class="portfolio-header">
+        <div class="container">
+            <h1>Our Portfolio</h1>
+            <p>Explore our curated collection of interior design projects. Each space tells a unique story of transformation and elegance.</p>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filter-section">
+        <div class="container">
+            <form class="filter-form">
+                <div class="filter-group">
+                    <label for="style-filter"><i class="fas fa-palette"></i> Design Style</label>
+                    <select id="style-filter">
+                        <option value="all">All Styles</option>
+                        <option value="modern">Modern</option>
+                        <option value="contemporary">Contemporary</option>
+                        <option value="rustic">Rustic</option>
+                        <option value="scandinavian">Scandinavian</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="traditional">Traditional</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="room-filter"><i class="fas fa-door-open"></i> Room Type</label>
+                    <select id="room-filter">
+                        <option value="all">All Rooms</option>
+                        <option value="living">Living Room</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="bedroom">Bedroom</option>
+                        <option value="bathroom">Bathroom</option>
+                        <option value="office">Home Office</option>
+                        <option value="dining">Dining Room</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="year-filter"><i class="fas fa-calendar"></i> Year</label>
+                    <select id="year-filter">
+                        <option value="all">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- PROJECTS GRID -->
+    <section class="projects-section">
+        <div class="container">
+            {% if projects %}
+                <div class="projects-grid">
+                    {% for project in projects %}
+                    <div class="project-card" 
+                         data-style="{{ project.style }}" 
+                         data-room="{{ project.room_type }}"
+                         data-year="{{ project.year }}">
+                        
+                        <div class="project-image">
+                            <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+                            {% if project.is_featured %}
+                                <span class="project-badge">Featured</span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="project-content">
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            
+                            <div class="project-meta">
+                                <span>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    {{ project.location }}
+                                </span>
+                                <span>
+                                    <i class="fas fa-calendar"></i>
+                                    {{ project.year }}
+                                </span>
+                            </div>
+                            
+                            <div class="project-meta">
+                                <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px;">
+                                    {{ project.style|title }}
+                                </span>
+                                <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px;">
+                                    {{ project.room_type|title }}
+                                </span>
+                            </div>
+                            
+                            <p class="project-excerpt">
+                                {{ project.description|truncatewords:20 }}
+                            </p>
+                            
+                            <a href="{% url 'project_detail' project.slug %}" class="btn" style="width: 100%; text-align: center;">
+                                View Project <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-projects">
+                    <i class="fas fa-images"></i>
+                    <h3>No Projects Yet</h3>
+                    <p>Our portfolio is being updated with beautiful designs. Check back soon!</p>
+                    <a href="{% url 'contact' %}" class="btn" style="margin-top: 1rem;">
+                        <i class="fas fa-calendar-alt"></i> Schedule a Consultation
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

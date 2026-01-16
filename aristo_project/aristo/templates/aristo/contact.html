@@ -1,0 +1,997 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Contact Us | Aristo Studio - Interior Design{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* CONTACT PAGE - MODERN DESIGN */
+    :root {
+        --primary: #1a1a1a;
+        --secondary: #d4af37;
+        --accent: #8b7355;
+        --light: #f8f8f8;
+        --dark: #111111;
+        --gray: #666666;
+        --light-gray: #f0f0f0;
+        --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        --radius: 12px;
+        --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* HERO SECTION */
+    .contact-hero {
+        position: relative;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, 
+            rgba(26, 26, 26, 0.95) 0%, 
+            rgba(17, 17, 17, 0.9) 100%),
+            url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        overflow: hidden;
+        margin-top: -80px;
+        padding-top: 100px;
+    }
+
+    .contact-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 50%, 
+            rgba(212, 175, 55, 0.1) 0%, 
+            transparent 50%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        max-width: 500px;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* CONTACT CONTAINER */
+    .contact-container {
+        padding: 6rem 0;
+        background: var(--light);
+    }
+
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    /* CONTACT INFO SIDEBAR */
+    .contact-info-sidebar {
+        position: sticky;
+        top: 100px;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        border-top: 4px solid var(--secondary);
+        transition: var(--transition);
+    }
+
+    .info-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .info-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .info-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    .info-content p {
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-method {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0;
+        padding: 1rem;
+        background: var(--light-gray);
+        border-radius: calc(var(--radius) - 4px);
+        transition: var(--transition);
+    }
+
+    .contact-method:hover {
+        background: rgba(212, 175, 55, 0.1);
+        transform: translateX(5px);
+    }
+
+    .method-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .method-details h4 {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 0.3rem;
+    }
+
+    .method-details a, .method-details p {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .method-details a:hover {
+        color: var(--secondary);
+    }
+
+    /* FORM SECTION */
+    .form-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, 
+            var(--secondary) 0%, 
+            var(--accent) 100%);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .form-header h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    .form-header p {
+        color: var(--gray);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* ENHANCED FORM STYLES */
+    .form-group {
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.8rem;
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-label .required {
+        color: #e74c3c;
+        margin-left: 3px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 2px solid #e0e0e0;
+        border-radius: var(--radius);
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        color: var(--primary);
+        background: var(--light);
+        transition: var(--transition);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--secondary);
+        background: white;
+        box-shadow: 0 5px 20px rgba(212, 175, 55, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-control::placeholder {
+        color: #999;
+        opacity: 0.7;
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    /* SELECT STYLING */
+    .select-wrapper {
+        position: relative;
+    }
+
+    .select-wrapper::after {
+        content: '▼';
+        position: absolute;
+        right: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--secondary);
+        pointer-events: none;
+        font-size: 0.8rem;
+    }
+
+    select.form-control {
+        appearance: none;
+        padding-right: 3rem;
+        cursor: pointer;
+    }
+
+    /* FORM GRID */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    /* FILE UPLOAD */
+    .file-upload-area {
+        border: 2px dashed #ddd;
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--light);
+    }
+
+    .file-upload-area:hover {
+        border-color: var(--secondary);
+        background: rgba(212, 175, 55, 0.05);
+    }
+
+    .file-upload-area i {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .file-input {
+        display: none;
+    }
+
+    /* CHECKBOX STYLING */
+    .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+
+    .checkbox-group input[type="checkbox"]:checked {
+        background-color: var(--secondary);
+        border-color: var(--secondary);
+    }
+
+    .checkbox-group label {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: var(--gray);
+        cursor: pointer;
+    }
+
+    .checkbox-group label a {
+        color: var(--secondary);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: var(--transition);
+    }
+
+    .checkbox-group label a:hover {
+        border-bottom-color: var(--secondary);
+    }
+
+    /* SUBMIT BUTTON */
+    .submit-container {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 2px solid var(--light-gray);
+    }
+
+    .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 3rem;
+        background: linear-gradient(135deg, var(--secondary) 0%, #b8941f 100%);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        background: linear-gradient(135deg, #b8941f 0%, var(--secondary) 100%);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-2px);
+    }
+
+    /* PROCESS STEPS */
+    .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin: 4rem 0;
+    }
+
+    .process-step {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        position: relative;
+        transition: var(--transition);
+    }
+
+    .process-step:hover {
+        transform: translateY(-10px);
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    .process-step h4 {
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    /* MAP SECTION */
+    .map-section {
+        padding: 4rem 0;
+        background: var(--dark);
+        color: white;
+    }
+
+    .map-container {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        height: 400px;
+        position: relative;
+    }
+
+    .map-placeholder {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .map-content {
+        padding: 3rem;
+        text-align: center;
+    }
+
+    .map-content i {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1200px) {
+        .contact-wrapper {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info-sidebar {
+            position: static;
+        }
+        
+        .process-steps {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-hero {
+            min-height: 60vh;
+            padding-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.8rem;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-section {
+            padding: 2rem;
+        }
+        
+        .process-steps {
+            grid-template-columns: 1fr;
+        }
+        
+        .info-card {
+            padding: 1.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .contact-hero {
+            min-height: 50vh;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.2rem;
+        }
+        
+        .form-section {
+            padding: 1.5rem;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .delay-3 { animation-delay: 0.3s; opacity: 0; }
+    .delay-4 { animation-delay: 0.4s; opacity: 0; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form validation
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                let isValid = true;
+                const requiredFields = this.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.style.borderColor = '#e74c3c';
+                        field.style.boxShadow = '0 0 0 2px rgba(231, 76, 60, 0.2)';
+                    } else {
+                        field.style.borderColor = '';
+                        field.style.boxShadow = '';
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'form-error';
+                    errorMsg.innerHTML = '<p style="color: #e74c3c; background: rgba(231, 76, 60, 0.1); padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;"><i class="fas fa-exclamation-circle"></i> Please fill in all required fields.</p>';
+                    this.insertBefore(errorMsg, this.firstChild);
+                    
+                    // Remove error message after 5 seconds
+                    setTimeout(() => {
+                        if (errorMsg.parentNode) {
+                            errorMsg.remove();
+                        }
+                    }, 5000);
+                }
+            });
+        }
+        
+        // File upload preview
+        const fileInput = document.getElementById('file-upload');
+        const fileName = document.getElementById('file-name');
+        
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = this.files[0].name;
+                    fileName.style.display = 'block';
+                }
+            });
+        }
+        
+        // Add focus styles to form fields
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            control.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate
+        document.querySelectorAll('.info-card, .process-step, .form-section').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+    <!-- HERO SECTION -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content animate-in">
+                <h1>Let's Create Your Dream Space Together</h1>
+                <p>Share your vision with us, and let's begin the journey to transform your space into something extraordinary. Our team is ready to bring your ideas to life.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Response Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Free</div>
+                        <div class="stat-label">Initial Consultation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT CONTAINER -->
+    <section class="contact-container">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- CONTACT INFO SIDEBAR -->
+                <div class="contact-info-sidebar">
+                    <div class="info-card animate-in delay-1">
+                        <div class="info-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Get In Touch</h3>
+                        <p>Have questions or ready to start your project? We're here to help every step of the way.</p>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Call Us</h4>
+                                <a href="tel:+911234567890">+91 12345 67890</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Email Us</h4>
+                                <a href="mailto:hello@aristostudio.com">hello@aristostudio.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Visit Our Studio</h4>
+                                <p>123 Design Street, Mumbai 400001</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card animate-in delay-2">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Business Hours</h3>
+                        <div class="info-content">
+                            <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM</p>
+                            <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM</p>
+                            <p><strong>Sunday:</strong> By Appointment Only</p>
+                            <p style="margin-top: 1rem; color: var(--secondary); font-weight: 500;">
+                                <i class="fas fa-calendar-check"></i> Evening and weekend appointments available
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card animate-in delay-3">
+                        <div class="info-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Why Choose Us</h3>
+                        <div class="info-content">
+                            <p><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Free initial consultation</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Transparent pricing</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> 24-hour response time</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> Project management included</p>
+                            <p><i class="fas fa-check" style="color: var(--secondary); margin-right: 0.5rem;"></i> 100% satisfaction guarantee</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONTACT FORM -->
+                <div class="form-section animate-in delay-4">
+                    <div class="form-header">
+                        <h2>Start Your Project</h2>
+                        <p>Fill out the form below and we'll get back to you within 24 hours to schedule your free consultation.</p>
+                    </div>
+                    
+                    <form id="contact-form" method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    Full Name <span class="required">*</span>
+                                </label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Aarav Sharma" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="aarav@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 98765 43210">
+                            </div>
+                            
+                            <div class="form-group select-wrapper">
+                                <label for="project_type" class="form-label">
+                                    Project Type <span class="required">*</span>
+                                </label>
+                                <select id="project_type" name="project_type" class="form-control" required>
+                                    <option value="">Select project type</option>
+                                    <option value="residential">Residential Design</option>
+                                    <option value="commercial">Commercial Design</option>
+                                    <option value="kitchen">Kitchen Remodel</option>
+                                    <option value="bathroom">Bathroom Renovation</option>
+                                    <option value="full_home">Full Home Design</option>
+                                    <option value="consultation">Design Consultation</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group select-wrapper">
+                                <label for="budget" class="form-label">
+                                    Budget Range <span class="required">*</span>
+                                </label>
+                                <select id="budget" name="budget" class="form-control" required>
+                                    <option value="">Select budget</option>
+                                    <option value="<8L">Under ₹8,00,000</option>
+                                    <option value="8-20L">₹8,00,000 - ₹20,00,000</option>
+                                    <option value="20-40L">₹20,00,000 - ₹40,00,000</option>
+                                    <option value="40-80L">₹40,00,000 - ₹80,00,000</option>
+                                    <option value="80L+">₹80,00,000+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group select-wrapper">
+                                <label for="timeline" class="form-label">
+                                    Project Timeline <span class="required">*</span>
+                                </label>
+                                <select id="timeline" name="timeline" class="form-control" required>
+                                    <option value="">Select timeline</option>
+                                    <option value="immediate">Immediate (1-2 weeks)</option>
+                                    <option value="1_month">Within 1 month</option>
+                                    <option value="3_months">Within 3 months</option>
+                                    <option value="6_months">Within 6 months</option>
+                                    <option value="exploring">Just exploring ideas</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">
+                                Tell Us About Your Project <span class="required">*</span>
+                            </label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Please describe your vision, specific requirements, and any inspiration you have in mind..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="how_found" class="form-label">How did you hear about us?</label>
+                            <input type="text" id="how_found" name="how_found" class="form-control" placeholder="Google, Instagram, Referral, etc.">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Upload Inspiration Images (Optional)</label>
+                            <div class="file-upload-area" onclick="document.getElementById('file-upload').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload images or drag and drop</p>
+                                <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.5rem;">
+                                    PNG, JPG, PDF up to 10MB
+                                </p>
+                                <input type="file" id="file-upload" class="file-input" accept="image/*,.pdf" multiple>
+                                <div id="file-name" style="display: none; margin-top: 1rem; padding: 0.5rem; background: var(--light-gray); border-radius: var(--radius);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter" name="newsletter">
+                            <label for="newsletter">
+                                Yes, I'd like to receive design inspiration, tips, and updates from Aristo Studio.
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">
+                                I have read and agree to the <a href="#">Privacy Policy</a>. I consent to Aristo Studio processing my personal data for the purpose of contacting me about my inquiry.
+                            </label>
+                        </div>
+                        
+                        <div class="submit-container">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                            <p style="color: var(--gray); margin-top: 1rem; font-size: 0.9rem;">
+                                <i class="fas fa-shield-alt"></i> Your information is secure and will never be shared with third parties.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS STEPS -->
+    <section style="padding: 4rem 0; background: white;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Our Simple Process</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--gray);">
+                    From initial contact to final reveal, here's what you can expect when you work with us.
+                </p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step animate-in">
+                    <div class="step-number">1</div>
+                    <h4>Initial Contact</h4>
+                    <p>You reach out and we schedule your free consultation within 24 hours.</p>
+                </div>
+                
+                <div class="process-step animate-in delay-1">
+                    <div class="step-number">2</div>
+                    <h4>Free Consultation</h4>
+                    <p>We discuss your vision, needs, and budget in a 60-minute meeting.</p>
+                </div>
+                
+                <div class="process-step animate-in delay-2">
+                    <div class="step-number">3</div>
+                    <h4>Design Proposal</h4>
+                    <p>We present a custom design plan and detailed quote for your approval.</p>
+                </div>
+                
+                <div class="process-step animate-in delay-3">
+                    <div class="step-number">4</div>
+                    <h4>Project Begins</h4>
+                    <p>Once approved, we start bringing your vision to life with regular updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3 style="color: white; margin-bottom: 1rem;">Visit Our Studio</h3>
+                        <p style="margin-bottom: 1.5rem; opacity: 0.9;">
+                            Schedule an in-person consultation at our design studio in Mumbai.
+                        </p>
+                        <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--radius);">
+                            <p><strong>Address:</strong> 123 Design Street, Mumbai 400001</p>
+                            <p><strong>Hours:</strong> Mon-Fri 9AM-6PM, Sat 10AM-4PM</p>
+                            <p><strong>Parking:</strong> Street parking available</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn" style="margin-top: 2rem; background: white; color: var(--primary);">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section style="padding: 5rem 0; background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem;">Still Have Questions?</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem; opacity: 0.9;">
+                Check our FAQ or contact us directly. We're always happy to help!
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'contact' %}" class="btn" style="background: var(--secondary);">
+                    <i class="fas fa-calendar-alt"></i> Book Consultation
+                </a>
+                <a href="tel:+911234567890" class="btn" style="background: transparent; border: 2px solid white;">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+                <a href="mailto:hello@aristostudio.com" class="btn" style="background: transparent; border: 2px solid white;">
+                    <i class="fas fa-envelope"></i> Email Us
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,623 @@
+{% extends 'aristo/base.html' %}
+
+{% block title %}Our Services | Aristo Studio{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* SERVICES PAGE STYLES */
+    .services-header {
+        background: linear-gradient(135deg, var(--primary) 0%, #34495e 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+    }
+    
+    .services-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .services-header p {
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+    
+    /* SERVICES GRID */
+    .services-grid-section {
+        padding: 5rem 0;
+    }
+    
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+    
+    .service-card {
+        background: white;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid var(--secondary);
+    }
+    
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .service-card.featured {
+        border-top: 4px solid #e74c3c;
+        position: relative;
+    }
+    
+    .featured-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: #e74c3c;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .service-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        padding: 1.5rem 0 0 1.5rem;
+    }
+    
+    .service-content {
+        padding: 1.5rem;
+    }
+    
+    .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+    
+    .service-price {
+        color: var(--secondary);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .service-features {
+        list-style: none;
+        padding-left: 0;
+        margin: 1.5rem 0;
+    }
+    
+    .service-features li {
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        color: var(--gray);
+    }
+    
+    .service-features li i {
+        color: var(--secondary);
+        margin-right: 0.8rem;
+    }
+    
+    /* PROCESS OVERVIEW */
+    .process-overview {
+        padding: 5rem 0;
+        background: #f9f9f9;
+    }
+    
+    .process-timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 3rem auto 0;
+    }
+    
+    .process-timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--secondary);
+        transform: translateX(-50%);
+    }
+    
+    .timeline-item {
+        display: flex;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+    
+    .timeline-item:nth-child(odd) {
+        flex-direction: row;
+    }
+    
+    .timeline-item:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+    
+    .timeline-content {
+        flex: 1;
+        padding: 1.5rem;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+    
+    .timeline-marker {
+        width: 40px;
+        height: 40px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+    
+    /* PRICING SECTION */
+    .pricing-section {
+        padding: 5rem 0;
+    }
+    
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    
+    .pricing-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 2.5rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+        border: 2px solid transparent;
+    }
+    
+    .pricing-card.popular {
+        border-color: var(--secondary);
+        transform: scale(1.05);
+        position: relative;
+    }
+    
+    .popular-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--secondary);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    .pricing-header {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+    }
+    
+    .price-period {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+    
+    .pricing-features {
+        list-style: none;
+        padding-left: 0;
+        margin: 2rem 0;
+    }
+    
+    .pricing-features li {
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        color: var(--gray);
+    }
+    
+    .pricing-features li:last-child {
+        border-bottom: none;
+    }
+    
+    .pricing-features li i {
+        color: var(--secondary);
+        margin-right: 0.8rem;
+    }
+    
+    /* CTA SECTION */
+    .services-cta {
+        padding: 5rem 0;
+        background: var(--dark);
+        color: white;
+        text-align: center;
+    }
+    
+    .services-cta h2 {
+        color: white;
+        margin-bottom: 1rem;
+    }
+    
+    .services-cta p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .process-timeline::before {
+            left: 30px;
+        }
+        
+        .timeline-item {
+            flex-direction: row !important;
+            margin-left: 60px;
+        }
+        
+        .timeline-marker {
+            left: 30px;
+        }
+        
+        .pricing-card.popular {
+            transform: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- HEADER -->
+    <section class="services-header">
+        <div class="container">
+            <h1>Our Interior Design Services</h1>
+            <p>From complete home transformations to design consultations, we offer comprehensive interior design services tailored to your needs, style, and budget.</p>
+        </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="services-grid-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Comprehensive Design Solutions</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    We offer a range of services to suit every need, whether you're looking for a complete transformation or expert guidance.
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Full-Service Design</h3>
+                        <div class="service-price">Starting from ₹12,50,000</div>
+                        <p>Complete interior design service from concept to completion. Perfect for full home renovations or new construction.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Initial design consultation</li>
+                            <li><i class="fas fa-check"></i> Custom floor plans & 3D renderings</li>
+                            <li><i class="fas fa-check"></i> Complete material selection</li>
+                            <li><i class="fas fa-check"></i> Project management</li>
+                            <li><i class="fas fa-check"></i> Installation & styling</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=full-service" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Book Consultation
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Room Makeover</h3>
+                        <div class="service-price">Starting from ₹4,15,000</div>
+                        <p>Transform a single room with our focused design service. Perfect for living rooms, bedrooms, or home offices.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Room design concept</li>
+                            <li><i class="fas fa-check"></i> Furniture layout planning</li>
+                            <li><i class="fas fa-check"></i> Color scheme selection</li>
+                            <li><i class="fas fa-check"></i> Furniture & decor sourcing</li>
+                            <li><i class="fas fa-check"></i> Shopping list & vendor coordination</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=room-makeover" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Get Quote
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Design Consultation</h3>
+                        <div class="service-price">₹25,000 for 2 hours</div>
+                        <p>Expert advice and guidance for your DIY projects. Perfect for homeowners who want professional input.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> 2-hour in-home consultation</li>
+                            <li><i class="fas fa-check"></i> Space planning advice</li>
+                            <li><i class="fas fa-check"></i> Color scheme recommendations</li>
+                            <li><i class="fas fa-check"></i> Furniture selection guidance</li>
+                            <li><i class="fas fa-check"></i> Written summary & recommendations</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=consultation" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Schedule Now
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Commercial Design</h3>
+                        <div class="service-price">Custom Quote</div>
+                        <p>Professional spaces designed to enhance brand identity, improve functionality, and impress clients.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Brand-appropriate design</li>
+                            <li><i class="fas fa-check"></i> Space planning & optimization</li>
+                            <li><i class="fas fa-check"></i> Workplace wellness focus</li>
+                            <li><i class="fas fa-check"></i> Commercial-grade materials</li>
+                            <li><i class="fas fa-check"></i> Project management</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=commercial" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Request Quote
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Color Consultation</h3>
+                        <div class="service-price">Starting from ₹41,500</div>
+                        <p>Expert color selection service to create harmonious color schemes throughout your home.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Whole-house color scheme</li>
+                            <li><i class="fas fa-check"></i> Paint brand recommendations</li>
+                            <li><i class="fas fa-check"></i> Lighting consideration</li>
+                            <li><i class="fas fa-check"></i> Finish selection (matte, eggshell, etc.)</li>
+                            <li><i class="fas fa-check"></i> Color sample board</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=color-consultation" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Book Service
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Furniture Sourcing</h3>
+                        <div class="service-price">20% of purchase</div>
+                        <p>Let us source and procure furniture, lighting, and accessories for your space at trade prices.</p>
+                        
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Access to trade-only showrooms</li>
+                            <li><i class="fas fa-check"></i> Trade discount pricing</li>
+                            <li><i class="fas fa-check"></i> Custom furniture design</li>
+                            <li><i class="fas fa-check"></i> Shipping & delivery coordination</li>
+                            <li><i class="fas fa-check"></i> White-glove installation</li>
+                        </ul>
+                        
+                        <a href="{% url 'contact' %}?service=furniture-sourcing" class="btn" style="width: 100%;">
+                            <i class="fas fa-calendar-alt"></i> Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS OVERVIEW -->
+    <section class="process-overview">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Our Design Process</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    Every project follows our proven 5-step process to ensure exceptional results and a seamless experience.
+                </p>
+            </div>
+            
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>Discovery & Consultation</h3>
+                        <p>We begin with an in-depth consultation to understand your vision, lifestyle, and budget. This includes site measurements and inspiration gathering.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>Concept Development</h3>
+                        <p>Our design team creates mood boards, floor plans, and 3D renderings to bring your vision to life. We present multiple concepts for your feedback.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>Design Presentation</h3>
+                        <p>We present the final design concept with material samples, furniture selections, and detailed drawings. Adjustments are made based on your feedback.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>Procurement & Implementation</h3>
+                        <p>We handle all ordering, shipping, and delivery logistics. Our team manages contractors and oversees the installation process.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>Final Reveal & Styling</h3>
+                        <p>The big reveal! We style the space with final accessories and provide you with a complete maintenance guide for your new interior.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2>Service Packages</h2>
+                <p style="max-width: 700px; margin: 0 auto; color: var(--gray);">
+                    Choose the package that best fits your needs and budget. All packages include our signature attention to detail and professional expertise.
+                </p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Package 1 -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Essential</h3>
+                        <div class="price">₹4,15,000</div>
+                        <div class="price-period">Single Room Design</div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Initial Design Consultation</li>
+                        <li><i class="fas fa-check"></i> Custom Floor Plan</li>
+                        <li><i class="fas fa-check"></i> Color Scheme Selection</li>
+                        <li><i class="fas fa-check"></i> Furniture Layout</li>
+                        <li><i class="fas fa-check"></i> Shopping List</li>
+                        <li><i class="fas fa-times"></i> Project Management</li>
+                        <li><i class="fas fa-times"></i> 3D Renderings</li>
+                    </ul>
+                    
+                    <a href="{% url 'contact' %}?package=essential" class="btn" style="width: 100%;">
+                        Choose Package
+                    </a>
+                </div>
+                
+                <!-- Package 2 -->
+                <div class="pricing-card popular">
+                    <span class="popular-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">₹12,50,000</div>
+                        <div class="price-period">Full Home Design</div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Essential</li>
+                        <li><i class="fas fa-check"></i> Complete Project Management</li>
+                        <li><i class="fas fa-check"></i> Photorealistic 3D Renderings</li>
+                        <li><i class="fas fa-check"></i> Material & Finish Selection</li>
+                        <li><i class="fas fa-check"></i> Contractor Coordination</li>
+                        <li><i class="fas fa-check"></i> Custom Furniture Design</li>
+                        <li><i class="fas fa-times"></i> Multiple Revisions</li>
+                    </ul>
+                    
+                    <a href="{% url 'contact' %}?package=premium" class="btn" style="width: 100%; background: var(--secondary);">
+                        Choose Package
+                    </a>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Luxury</h3>
+                        <div class="price">₹25,00,000+</div>
+                        <div class="price-period">Bespoke Design</div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Premium</li>
+                        <li><i class="fas fa-check"></i> Unlimited Design Revisions</li>
+                        <li><i class="fas fa-check"></i> Custom Millwork & Cabinetry</li>
+                        <li><i class="fas fa-check"></i> Art & Accessory Curation</li>
+                        <li><i class="fas fa-check"></i> Premium Material Selection</li>
+                        <li><i class="fas fa-check"></i> Smart Home Integration</li>
+                        <li><i class="fas fa-check"></i> Post-Project Support</li>
+                    </ul>
+                    
+                    <a href="{% url 'contact' %}?package=luxury" class="btn" style="width: 100%;">
+                        Contact for Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="services-cta">
+        <div class="container">
+            <h2>Ready to Transform Your Space?</h2>
+            <p>Schedule a free 30-minute consultation with our design team to discuss your project and get a personalized quote.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                <a href="{% url 'contact' %}" class="btn" style="background: var(--secondary);">
+                    <i class="fas fa-calendar-alt"></i> Book Free Consultation
+                </a>
+                <a href="tel:+15551234567" class="btn" style="background: transparent; border: 2px solid white;">
+                    <i class="fas fa-phone"></i> Call Now: (555) 123-4567
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}
